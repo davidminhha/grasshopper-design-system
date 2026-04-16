@@ -759,13 +759,13 @@
       <div class="wf-step">
         <div class="wf-icon">⚙️</div>
         <div class="wf-step-title">GitHub Action</div>
-        <div class="wf-step-desc">Runs <code>npm run build</code> automatically, commits updated <code>build/</code> to the PR</div>
+        <div class="wf-step-desc">Validates all references, runs <code>npm run build</code>, commits updated <code>build/</code> back to the PR. Fails if any token is broken.</div>
       </div>
       <div class="wf-arrow">→</div>
       <div class="wf-step">
         <div class="wf-icon">👀</div>
         <div class="wf-step-title">Review</div>
-        <div class="wf-step-desc">Team sees exact diff — every CSS variable, Swift constant, Android color that changed</div>
+        <div class="wf-step-desc">Team sees exact diff — CSS variables, TypeScript types, Swift constants, Android colors — across every platform</div>
       </div>
       <div class="wf-arrow">→</div>
       <div class="wf-step">
@@ -789,15 +789,21 @@ jobs:
     steps:
       - checkout the PR branch
       - npm ci
-      - npm run build      # transform.js + sd.config.js
+      - npm run build
+          # 1. transform.js  → converts variables.json to W3C tokens/
+          # 2. validate.js   → checks all 500+ references, fails if broken
+          # 3. sd.config.js  → generates CSS, JS, TS types, Swift, Android
       - git commit tokens/ build/ back to the PR branch</pre>
 
     <!-- What the diff looks like -->
     <div class="group-header">What the reviewer sees</div>
-    <p class="gov-body">When the action runs, it pushes the rebuilt files back to the PR. The diff shows exactly what changed across every platform — no surprises in production.</p>
+    <p class="gov-body">When the action runs, it pushes the rebuilt files back to the PR. The diff shows exactly what changed — across every platform — before anything ships.</p>
     <pre class="code-block"># build/web/tokens.css
 - --semantic-surface-bg-brand: #4A5C2A;
 + --semantic-surface-bg-brand: #3B4A22;
+
+# build/web/tokens.d.ts  ← TypeScript types updated too
+- export declare const semanticSurfaceBgBrand: string;   (unchanged, but value behind it changed)
 
 # build/ios/TokensLight.swift
 - public static let semanticSurfaceBgBrand = UIColor(red: 0.290, green: 0.361, blue: 0.165, alpha: 1.000)
@@ -1682,17 +1688,20 @@ function renderStory() {
     },
     {
       num: '05', title: 'GitHub Actions automation',
-      subtitle: 'PR workflow · Auto-rebuild · Diff review',
-      body: `<p>A GitHub Action triggers when <code>variables.json</code> changes in a PR. It runs <code>npm run build</code> and commits the rebuilt <code>build/</code> files back to the PR — reviewers see the exact diff across every platform before anything ships.</p>`,
-      code: { label: 'What the reviewer sees in the PR diff',
-        text: `# build/web/tokens.css\n- --semantic-surface-bg-brand: #4A5C2A;\n+ --semantic-surface-bg-brand: #3B4A22;\n\n# build/ios/TokensLight.swift\n- public static let semanticSurfaceBgBrand = UIColor(red: 0.290, ...)\n+ public static let semanticSurfaceBgBrand = UIColor(red: 0.231, ...)` }
+      subtitle: 'PR workflow · Validation · Auto-rebuild · TypeScript types',
+      body: `<p>A GitHub Action triggers when <code>variables.json</code> changes in a PR. <code>npm run build</code> now runs three steps: <strong>transform</strong> (Figma → W3C), <strong>validate</strong> (checks all 500+ references — fails the build if anything is broken), and <strong>Style Dictionary</strong> (CSS, JS, TypeScript declarations, Swift, Android).</p>
+             <p>The rebuilt files are committed back to the PR. Reviewers see the exact diff before anything ships — if a token was renamed or deleted in Figma, the PR is blocked until it's fixed.</p>`,
+      code: { label: 'npm run build — three steps now',
+        text: `npm run transform  # variables.json → W3C tokens/*.json\nnpm run validate   # checks 500+ references, exits 1 if broken\nnpm run build:tokens  # CSS + JS + tokens.d.ts + Swift + Android` },
+      note: `The <code>[skip ci]</code> flag on the bot's commit prevents an infinite loop — the action won't re-trigger itself when it pushes the rebuilt files back.`
     },
     {
       num: '06', title: 'The documentation site',
-      subtitle: 'Eats its own cooking · site.css · Governance from Figma MCP',
-      body: `<p>The doc site uses its own design system tokens through a <code>site.css</code> mapping layer — no hardcoded colors. The governance section was pulled directly from a Figma frame via the Figma MCP, no manual copy-paste.</p>`,
+      subtitle: 'Eats its own cooking · site.css · Governance from Figma MCP · GitHub Pages',
+      body: `<p>The doc site uses its own design system tokens — no hardcoded colors anywhere. A <code>site.css</code> mapping layer sits between the design system and the site's layout styles, so a designer can retheme the site by changing one file.</p>
+             <p>The governance section was pulled directly from a Figma frame via the Figma MCP — no manual copy-paste. The site is hosted on GitHub Pages and updates automatically on every push to main.</p>`,
       code: { label: 'Three-layer CSS architecture',
-        text: `/* 1. Design system */  build/web/tokens.css\n/* 2. Site mapping  */  site.css → --bg: var(--semantic-surface-bg-default)\n/* 3. Site styles   */  index.html → nav { background: var(--bg); }` }
+        text: `/* 1. Design system  */  build/web/tokens.css\n/*    --semantic-surface-bg-default: #FFFFFF; (light) */\n\n/* 2. Site mapping   */  site.css\n/*    --bg: var(--semantic-surface-bg-default); */\n\n/* 3. Site styles    */  index.html\n/*    nav { background: var(--bg); } */` }
     }
   ];
 
