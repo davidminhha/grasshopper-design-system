@@ -1,0 +1,59 @@
+name: Build Design Tokens
+
+# ─── Trigger ──────────────────────────────────────────────────────────────────
+# Runs when a pull request touches variables.json.
+# This means every token update goes through review before it ships.
+on:
+  pull_request:
+    paths:
+      - variables.json
+
+# ─── Permissions ──────────────────────────────────────────────────────────────
+# Needed to push the rebuilt build/ files back to the PR branch.
+permissions:
+  contents: write
+
+# ─── Job ──────────────────────────────────────────────────────────────────────
+jobs:
+  build-tokens:
+    name: Rebuild tokens from variables.json
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Check out the PR branch (not just the commit — we need to push back)
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+
+      # 2. Set up Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # 3. Install dependencies
+      - name: Install dependencies
+        run: npm ci
+
+      # 4. Run the full pipeline:
+      #    transform.js  — variables.json → tokens/ (W3C format)
+      #    sd.config.js  — tokens/ → build/ (CSS, JS, Swift, Android, RN)
+      - name: Build tokens
+        run: npm run build
+
+      # 5. If the build changed any files, commit them back to the PR branch.
+      #    Reviewers will see the exact diff of what changed in build/.
+      - name: Commit rebuilt files
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tokens/ build/
+          if git diff --staged --quiet; then
+            echo "No changes to commit — build output is already up to date."
+          else
+            git commit -m "chore: rebuild tokens from updated variables.json [skip ci]"
+            git push
+          fi
