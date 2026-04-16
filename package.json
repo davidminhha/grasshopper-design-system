@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "transform": "node transform.js",
+    "validate": "node validate.js",
     "build:tokens": "node sd.config.js",
-    "build": "npm run transform && npm run build:tokens",
+    "build": "npm run transform && npm run validate && npm run build:tokens",
     "dev": "npm run build && open index.html"
   },
   "devDependencies": {
