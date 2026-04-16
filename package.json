@@ -1,0 +1,15 @@
+{
+  "name": "design-system-tokens",
+  "version": "1.0.0",
+  "description": "Design tokens pipeline: Figma → Web, iOS, Android, React Native",
+  "type": "module",
+  "scripts": {
+    "transform": "node transform.js",
+    "build:tokens": "node sd.config.js",
+    "build": "npm run transform && npm run build:tokens",
+    "dev": "npm run build && open index.html"
+  },
+  "devDependencies": {
+    "style-dictionary": "^4.0.0"
+  }
+}

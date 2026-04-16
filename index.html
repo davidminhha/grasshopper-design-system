@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design System</title>
+  <link rel="stylesheet" href="build/web/tokens.css" />
+  <link rel="stylesheet" href="site.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Site shell variables are defined in site.css — see that file for the mapping layer. */
+
+    body {
+      font-family: var(--fontFamily-font), -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ── Sidebar ── */
+    nav {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+      padding: 24px 12px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-logo {
+      font-size: 15px;
+      font-weight: 700;
+      padding: 4px 8px;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      margin-top: 12px;
+    }
+    nav a {
+      display: block;
+      padding: 5px 8px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.1s, color 0.1s;
+    }
+    nav a:hover { background: var(--bg-raised); color: var(--text); }
+
+    /* ── Main ── */
+    main {
+      flex: 1;
+      padding: 40px 56px 80px;
+      max-width: 960px;
+    }
+
+    /* ── Header ── */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-header h1 { font-size: 22px; font-weight: 700; }
+    .page-header p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .theme-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .theme-btn:hover { background: var(--bg-raised); }
+
+    /* ── Section ── */
+    .section { margin-bottom: 72px; }
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .section-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+    hr.section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+
+    /* ── Palette group ── */
+    .palette-group { margin-bottom: 28px; }
+    .palette-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: capitalize;
+      margin-bottom: 10px;
+    }
+    .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+    .swatch { width: 72px; cursor: default; }
+    .swatch-color {
+      width: 72px;
+      height: 52px;
+      border-radius: 8px;
+      border: 1px solid rgba(128,128,128,0.12);
+      margin-bottom: 6px;
+      position: relative;
+    }
+    .swatch-step {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .swatch-hex {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    /* ── Token table ── */
+    .token-table-wrap { overflow-x: auto; }
+    table.token-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .token-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .token-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .token-table tr:last-child td { border-bottom: none; }
+    .token-table tbody tr:hover { background: var(--hover-bg); }
+    .color-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(128,128,128,0.15);
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .dot-cell { display: flex; align-items: center; gap: 10px; }
+    code {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 11.5px;
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--text-muted);
+    }
+
+    /* ── Mode toggle ── */
+    .mode-toggle { display: flex; gap: 6px; margin-bottom: 24px; }
+    .mode-btn {
+      padding: 5px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .mode-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* ── Token group header ── */
+    .group-header {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 28px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .group-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Typography ── */
+    .type-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 180px;
+      gap: 20px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .type-row:last-child { border-bottom: none; }
+    .type-token { font-size: 12px; color: var(--text-muted); }
+    .type-token code { display: block; margin-bottom: 4px; }
+    .type-preview { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .type-specs {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      text-align: right;
+    }
+    .type-specs div { margin-bottom: 2px; }
+
+    /* ── Scale ── */
+    .scale-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .scale-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .scale-bar {
+      background: var(--text);
+      border-radius: 3px;
+      opacity: 0.15;
+    }
+    .scale-value {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-family: monospace;
+    }
+    /* ── Search ── */
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 320px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 7px 12px 7px 32px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-raised);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-input::placeholder { color: var(--text-subtle); }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+    .search-kbd {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      color: var(--text-subtle);
+      background: var(--bg-sunken);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      pointer-events: none;
+    }
+    .search-no-results {
+      padding: 12px 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ── Copy button ── */
+    .copy-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 4px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-subtle);
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.1s, background 0.1s, color 0.1s;
+      flex-shrink: 0;
+    }
+    .copy-wrap:hover .copy-btn,
+    .copy-btn.copied { opacity: 1; }
+    .copy-btn:hover { background: var(--bg-sunken); color: var(--text-muted); }
+    .copy-btn.copied { color: var(--color-success-text); }
+
+    /* ── Process ── */
+    .process-steps { display: flex; flex-direction: column; gap: 0; }
+    .process-step {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 16px;
+    }
+    .process-step-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .process-num {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--color-brand);
+      line-height: 1;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .process-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .process-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+    .process-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .process-body p:last-child { margin-bottom: 0; }
+    .process-example {
+      margin: 16px 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .process-example-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--bg-raised);
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .process-code {
+      border: none;
+      border-radius: 0;
+      margin: 0;
+      font-size: 12px;
+    }
+    .process-ai-note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: var(--bg-brand-subtle);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .process-ai-label {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-text);
+      background: var(--bg);
+      border: 1px solid var(--accent-text);
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .process-ai-note em { font-style: italic; color: var(--text); }
+
+    /* ── Governance ── */
+    .gov-stats {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 36px;
+    }
+    .gov-stat {
+      flex: 1;
+      padding: 20px 24px;
+      border-right: 1px solid var(--border);
+    }
+    .gov-stat:last-child { border-right: none; }
+    .gov-stat-n { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+    .gov-stat-l { font-size: 12px; color: var(--text-muted); }
+    .gov-section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 36px 0 8px;
+      padding-left: 12px;
+      border-left: 3px solid var(--accent);
+    }
+    .gov-body { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6; }
+    .gov-chain {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .gov-chain-label { font-size: 13px; color: var(--text-muted); }
+    .gov-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .gov-chip-comp { background: var(--bg-brand-subtle); color: var(--accent-text); }
+    .gov-chip-sem  { background: var(--bg-raised); color: var(--text-muted); }
+    .gov-chip-prim { background: var(--bg-raised); color: var(--text-muted); }
+    .gov-arrow { color: var(--text-subtle); font-size: 14px; }
+    .gov-tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .gov-tier {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .gov-tier-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .gov-tier-meta { font-size: 11px; color: var(--text-subtle); margin-bottom: 10px; font-family: monospace; }
+    .gov-tier-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .gov-pattern {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 20px;
+      flex-wrap: wrap;
+    }
+    .gov-seg {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 6px;
+    }
+    .gov-seg-a { background: var(--bg-brand-subtle); color: var(--accent-text); }
+    .gov-seg-b, .gov-seg-c, .gov-seg-d { background: var(--bg-sunken); color: var(--text-muted); }
+    .gov-sep { color: var(--text-subtle); font-size: 16px; font-weight: 300; }
+    .gov-wcag-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    .gov-wcag-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .gov-wcag-dot-pass { background: var(--color-success); }
+    .gov-wcag-dot-aa   { background: var(--color-warning); }
+    .gov-wcag-dot-fail { background: var(--color-error); }
+    .gov-wcag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .gov-wcag-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .gov-wcag-list li {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-left: 14px;
+      position: relative;
+    }
+    .gov-wcag-list li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: var(--text-subtle);
+    }
+    .gov-warning-note {
+      font-size: 13px;
+      color: var(--color-warning-text);
+      background: var(--bg-warning);
+      border: 1px solid var(--border-warning);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 4px;
+      line-height: 1.6;
+    }
+    .gov-rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .gov-rule {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .gov-rule-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .gov-rule-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg-brand-subtle);
+      color: var(--accent-text);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .gov-rule-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .gov-issue {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    .gov-issue-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .gov-issue-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .gov-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .gov-badge-medium   { background: var(--bg-warning); color: var(--color-warning-text); }
+    .gov-badge-low      { background: var(--bg-raised); color: var(--text-subtle); }
+    .gov-badge-accepted { background: var(--bg-success); color: var(--color-success-text); }
+
+    /* ── For Teams ── */
+    .team-section { margin-bottom: 56px; }
+    pre.code-block {
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre;
+      margin-bottom: 16px;
+    }
+    .usage-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      background: var(--bg-raised);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 20px;
+    }
+    .platform-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .platform-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .platform-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+    .file-badge {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 11px;
+      background: var(--bg-sunken);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 4px;
+      color: var(--text-muted);
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Hopper Design System</div>
+
+  <div class="nav-section-label">Story</div>
+  <a href="#process">How It Was Built</a>
+
+  <div class="nav-section-label">Primitives</div>
+  <a href="#colors">Colors</a>
+  <a href="#scale">Scale</a>
+  <a href="#typography-primitives">Font Primitives</a>
+
+  <div class="nav-section-label">Semantics</div>
+  <a href="#semantic-content">Content</a>
+  <a href="#semantic-surface">Surface</a>
+  <a href="#semantic-primary">Primary</a>
+  <a href="#semantic-status">Status</a>
+  <a href="#semantic-neutral">Neutral</a>
+  <a href="#semantic-misc">Focus / Selected</a>
+
+  <div class="nav-section-label">Typography</div>
+  <a href="#type-headings">Headings</a>
+  <a href="#type-body">Body</a>
+  <a href="#type-responsive">Responsive Scale</a>
+
+  <div class="nav-section-label">For Teams</div>
+  <a href="#team-web">Web</a>
+  <a href="#team-ios">iOS</a>
+  <a href="#team-android">Android</a>
+  <a href="#team-rn">React Native</a>
+
+  <div class="nav-section-label">Governance</div>
+  <a href="#gov-architecture">Architecture</a>
+  <a href="#gov-naming">Token Naming</a>
+  <a href="#gov-wcag">WCAG AAA</a>
+  <a href="#gov-rules">7 Rules</a>
+  <a href="#gov-issues">Known Issues</a>
+
+  <div class="nav-section-label">Components</div>
+  <a href="#comp-button">Button</a>
+  <a href="#comp-input">Input</a>
+  <a href="#comp-badge">Badge</a>
+  <a href="#comp-alert">Alert</a>
+  <a href="#comp-checkbox">Checkbox</a>
+  <a href="#comp-toggle">Toggle</a>
+</nav>
+
+<main>
+  <div class="page-header">
+    <div>
+      <h1>Design System</h1>
+      <p>Primitives · Semantics · Typography · Components</p>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/>
+      </svg>
+      <input type="text" class="search-input" id="token-search" placeholder="Search tokens…" autocomplete="off" />
+      <span class="search-kbd">⌘K</span>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()">Toggle dark mode</button>
+  </div>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="section-title">How This Was Built</div>
+    <div class="section-desc">
+      A full design system pipeline — from blank Figma canvas to W3C-compliant tokens generating platform code —
+      built incrementally with AI. This is the real process behind it.
+    </div>
+
+    <div class="process-steps">
+
+      <!-- Step 1 -->
+      <div class="process-step">
+        <div class="process-step-header">
+          <span class="process-num">01</span>
+          <div>
+            <div class="process-title">Color palette in Figma</div>
+            <div class="process-subtitle">Designing primitives · Testing WCAG contrast</div>
+          </div>
+        </div>
+        <div class="process-body">
+          <p>Started with a blank Figma file. Designed the raw color scales from scratch — lime, purple, yellow, red, blue, gray, green — each with 9 steps (50–900). Every pairing was contrast-tested against the WCAG AAA threshold of 7:1 before being promoted into semantic tokens.</p>
+          <p>The governance rules that came out of this step became the foundation of the entire system: never use primitives directly, never cross-pair solid and subtle suffixes, and accept that yellow physically cannot reach AAA (5.66:1 ceiling).</p>
+          <div class="process-example">
+            <div class="process-example-label">Key output — WCAG contract</div>
+            <pre class="code-block process-code">/* Passes AAA */
+primary/bg/solid + primary/text/solid   → 17:1 both modes
+neutral/bg/solid + neutral/text/solid   → 9.9:1 both modes
+
+/* AA only — yellow's physical limit */
+status/warning/* pairings               → 5.66:1 max
+
+/* Never use */
+content/text/placeholder on bg/raised  → drops below 3:1
+Any primitive directly on any element  → unvalidated</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="process-step">
+        <div class="process-step-header">
+          <span class="process-num">02</span>
+          <div>
+            <div class="process-title">Exporting with Variables2JSON</div>
+            <div class="process-subtitle">Getting tokens out of Figma · Understanding the format</div>
+          </div>
+        </div>
+        <div class="process-body">
+          <p>Used the Variables2JSON Figma plugin to export all variable collections — primitives, semantics (light + dark), component tokens, responsive typography — into a single <code>variables.json</code> file.</p>
+          <p>This was the first time the design system existed outside of Figma. The format is Figma's own proprietary shape: a flat array of variables inside collections, with aliases represented as objects rather than reference strings.</p>
+          <div class="process-example">
+            <div class="process-example-label">Variables2JSON format (Figma's own)</div>
+            <pre class="code-block process-code">{
+  "collections": [{
+    "name": "semantics",
+    "modes": [{
+      "name": "Light mode",
+      "variables": [{
+        "name": "primary/bg/solid",
+        "type": "color",
+        "isAlias": true,
+        "value": {
+          "collection": "primitives",
+          "name": "lime/500"        ← alias as object, not a reference string
+        }
+      }]
+    }]
+  }]
+}</pre>
+          </div>
+          <div class="process-ai-note">
+            <span class="process-ai-label">AI moment</span>
+            Asked: <em>"is it w3c compliant?"</em> — The answer was no. Variables2JSON outputs Figma's own format, not the W3C Design Tokens spec. The <code>value</code> key should be <code>$value</code>, and aliases should be <code>{dotted.path}</code> strings, not objects. This led directly to the next step.
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="process-step">
+        <div class="process-step-header">
+          <span class="process-num">03</span>
+          <div>
+            <div class="process-title">Converting to W3C format</div>
+            <div class="process-subtitle">transform.js · $value · $type · Reference syntax</div>
+          </div>
+        </div>
+        <div class="process-body">
+          <p>Built <code>transform.js</code> — a Node.js script that reads <code>variables.json</code> and converts it to W3C Design Token Community Group format. The key changes: <code>value</code> → <code>$value</code>, <code>type</code> → <code>$type</code>, alias objects → <code>{dotted.path}</code> reference strings, and dimension values from raw numbers to strings with units (<code>8</code> → <code>"8px"</code>).</p>
+          <p>Then added a post-processing step to hoist <code>$type</code> to group level — removing redundant repetition on every leaf token.</p>
+          <div class="process-example">
+            <div class="process-example-label">Before → After</div>
+            <pre class="code-block process-code">/* Before — Figma's format */
+{ "name": "lime/500", "type": "color", "value": "#ACFF0F" }
+
+/* After — W3C compliant */
+{
+  "color": {
+    "$type": "color",           ← hoisted to group level
+    "lime": {
+      "500": { "$value": "#ACFF0F" }   ← no $type needed, inherited
+    }
+  }
+}</pre>
+          </div>
+          <div class="process-ai-note">
+            <span class="process-ai-label">AI moment</span>
+            The decision point: <em>"is it better to have transform.js or simply convert variables.json to W3C format?"</em> — Answer: keep <code>transform.js</code> because Figma will always export its own format. The conversion step is permanent infrastructure, not a one-time fix.
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="process-step">
+        <div class="process-step-header">
+          <span class="process-num">04</span>
+          <div>
+            <div class="process-title">Style Dictionary pipeline</div>
+            <div class="process-subtitle">SD v4 · usesDtcg · Multi-platform output</div>
+          </div>
+        </div>
+        <div class="process-body">
+          <p>Configured Style Dictionary v4 to read the W3C token files and generate CSS, JavaScript, Swift, and Android XML from the same source. One command produces all platform outputs.</p>
+          <p>The hardest bug: upgrading to SD v4 with W3C tokens, every CSS value output as <code>undefined</code>. An hour of debugging traced it to a single missing flag.</p>
+          <div class="process-example">
+            <div class="process-example-label">The bug that caused every value to be undefined</div>
+            <pre class="code-block process-code">/* SD v4 defaults to looking for "value" key.
+   W3C tokens use "$value". Without this flag — broken. */
+
+const sd = new StyleDictionary({
+  options: { usesDtcg: true },  ← one line fixed everything
+  source: ['tokens/primitives.json', ...],
+  platforms: { ... }
+});</pre>
+          </div>
+          <div class="process-example">
+            <div class="process-example-label">One source → four platforms</div>
+            <pre class="code-block process-code">/* Web CSS */
+--component-button-primary-bg-default: #ACFF0F;
+--component-button-md-height: 36px;
+
+// Web JS
+export const componentButtonPrimaryBgDefault = '#ACFF0F';
+
+// iOS Swift
+public static let componentButtonPrimaryBgDefault =
+  UIColor(red: 0.675, green: 1.000, blue: 0.059, alpha: 1.000)
+public static let componentButtonMdHeight: CGFloat = 36
+
+&lt;!-- Android XML --&gt;
+&lt;color name="component_button_primary_bg_default"&gt;#ACFF0F&lt;/color&gt;
+&lt;dimen name="component_button_md_height"&gt;36dp&lt;/dimen&gt;</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="process-step">
+        <div class="process-step-header">
+          <span class="process-num">05</span>
+          <div>
+            <div class="process-title">This documentation site</div>
+            <div class="process-subtitle">Governance from Figma MCP · Token chain fix · Eating its own cooking</div>
+          </div>
+        </div>
+        <div class="process-body">
+          <p>Built the documentation site — the page you're reading now — as a single self-contained HTML file. All token data is embedded from the JSON exports and rendered dynamically: color swatches, semantic token tables with light/dark mode toggle, typography specimens, and platform usage examples.</p>
+          <p>The governance section was pulled directly from a Figma frame using the Figma MCP — no manual copy-paste. And a small but important catch: the token chain was documented in the wrong direction.</p>
+          <div class="process-example">
+            <div class="process-example-label">Token chain — corrected in both Figma and the site</div>
+            <pre class="code-block process-code">/* Wrong — showed resolution order, not architecture */
+component tokens → semantics → primitives
+
+/* Correct — shows how the system is built */
+primitives → semantics → component tokens</pre>
+          </div>
+          <p>Finally, the site was updated to use its own design system tokens — replacing every hardcoded color with a semantic variable from <code>build/web/tokens.css</code>.</p>
+          <div class="process-example">
+            <div class="process-example-label">Before → After</div>
+            <pre class="code-block process-code">/* Before — hardcoded */
+:root {
+  --bg: #ffffff;
+  --text: #0f0f0f;
+  --text-muted: #6b6b6b;
+}
+[data-theme="dark"] {
+  --bg: #0f0f0f;
+  --text: #f5f5f4;
+}
+
+/* After — consuming the design system */
+:root {
+  --bg:         var(--semantic-surface-bg-default);
+  --text:       var(--semantic-content-text-heading);
+  --text-muted: var(--semantic-content-text-caption);
+}
+/* dark mode handled automatically by tokens.css */</pre>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /process-steps -->
+  </section>
+
+  <!-- PRIMITIVES: COLORS -->
+  <section class="section" id="colors">
+    <div class="section-title">Primitive Colors</div>
+    <div class="section-desc">Raw color scales. These are the building blocks — reference semantic tokens in your code, not these directly.</div>
+    <div id="primitives-colors"></div>
+  </section>
+
+  <!-- PRIMITIVES: SCALE -->
+  <section class="section" id="scale">
+    <div class="section-title">Scale</div>
+    <div class="section-desc">Numeric scale values used for spacing, sizing, and border radius.</div>
+    <div id="primitives-scale"></div>
+  </section>
+
+  <!-- FONT PRIMITIVES -->
+  <section class="section" id="typography-primitives">
+    <div class="section-title">Font Primitives</div>
+    <div class="section-desc">Base font-family and font-weight tokens.</div>
+    <div id="primitives-font"></div>
+  </section>
+
+  <!-- SEMANTICS -->
+  <section class="section" id="semantic-content">
+    <div class="section-title">Semantic Tokens</div>
+    <div class="section-desc">Context-aware tokens that change value between light and dark mode. Use these in your code.</div>
+
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="btn-light" onclick="setSemanticMode('Light mode')">Light mode</button>
+      <button class="mode-btn" id="btn-dark" onclick="setSemanticMode('Dark mode')">Dark mode</button>
+    </div>
+
+    <div class="group-header">Content — Text</div>
+    <div id="sem-content-text" class="token-table-wrap"></div>
+
+    <div class="group-header" id="semantic-surface">Content — Icons</div>
+    <div id="sem-content-icon" class="token-table-wrap"></div>
+
+    <div class="group-header">Surface — Background</div>
+    <div id="sem-surface-bg" class="token-table-wrap"></div>
+
+    <div class="group-header">Surface — Border</div>
+    <div id="sem-surface-border" class="token-table-wrap"></div>
+
+    <div class="group-header" id="semantic-primary">Primary</div>
+    <div id="sem-primary" class="token-table-wrap"></div>
+
+    <div class="group-header" id="semantic-status">Status — Error</div>
+    <div id="sem-error" class="token-table-wrap"></div>
+
+    <div class="group-header">Status — Success</div>
+    <div id="sem-success" class="token-table-wrap"></div>
+
+    <div class="group-header">Status — Warning</div>
+    <div id="sem-warning" class="token-table-wrap"></div>
+
+    <div class="group-header">Status — Info</div>
+    <div id="sem-info" class="token-table-wrap"></div>
+
+    <div class="group-header" id="semantic-neutral">Neutral</div>
+    <div id="sem-neutral" class="token-table-wrap"></div>
+
+    <div class="group-header">Disabled</div>
+    <div id="sem-disabled" class="token-table-wrap"></div>
+
+    <div class="group-header" id="semantic-misc">Selected / Focus / Border</div>
+    <div id="sem-misc" class="token-table-wrap"></div>
+  </section>
+
+  <!-- TYPOGRAPHY -->
+  <section class="section" id="type-headings">
+    <div class="section-title">Typography</div>
+    <div class="section-desc">Type styles using the Geist font family.</div>
+
+    <div class="group-header">Headings</div>
+    <div id="type-headings-list"></div>
+
+    <div class="group-header" id="type-body">Body</div>
+    <div id="type-body-list"></div>
+  </section>
+
+  <!-- RESPONSIVE SCALE -->
+  <section class="section" id="type-responsive">
+    <div class="section-title">Responsive Type Scale</div>
+    <div class="section-desc">Font sizes across Desktop, Tablet, and Mobile breakpoints.</div>
+    <div id="responsive-scale"></div>
+  </section>
+
+  <!-- FOR TEAMS -->
+  <section class="section" id="team-web">
+    <div class="section-title">For Teams</div>
+    <div class="section-desc">
+      Style Dictionary generates platform-specific files from the same token source.
+      Each team copies or imports their file — no manual translation needed.
+    </div>
+
+    <div class="platform-card">
+      <h4>How the pipeline works</h4>
+      <p>One command generates all platform outputs from your Figma export.</p>
+      <pre class="code-block">npm run build
+
+# 1. transform.js  — converts figma-tokens.json → tokens/*.json (Style Dictionary format)
+# 2. sd.config.js  — runs Style Dictionary → build/ (platform-specific files)</pre>
+      <p>Generated files:</p>
+      <span class="file-badge">build/web/tokens.css</span>
+      <span class="file-badge">build/web/tokens.js</span>
+      <span class="file-badge">build/ios/TokensLight.swift</span>
+      <span class="file-badge">build/ios/TokensDark.swift</span>
+      <span class="file-badge">build/android/values/colors.xml</span>
+      <span class="file-badge">build/android/values-night/colors.xml</span>
+      <span class="file-badge">build/rn/tokens.js</span>
+    </div>
+
+    <!-- Web -->
+    <div class="group-header">Web — CSS</div>
+    <pre class="code-block">/* ─── 1. Import once in your app entry point ─── */
+&lt;link rel="stylesheet" href="build/web/tokens.css"&gt;
+
+/* tokens.css contains BOTH light (default) and dark mode:
+   :root { --color-lime-500: #ACFF0F; ... }
+   [data-theme="dark"] { --semantic-surface-bg-default: #000000; ... }
+*/
+
+/* ─── 2. Use semantic tokens in your components ─── */
+.button-primary {
+  background-color : var(--component-button-primary-bg-default);
+  color            : var(--component-button-primary-text-default);
+  height           : var(--component-button-md-height);
+  border-radius    : var(--component-button-border-radius);
+  padding          : 0 var(--component-button-md-padding-x);
+}
+
+.button-primary:hover {
+  background-color: var(--component-button-primary-bg-hover);
+}
+
+/* ─── 3. Toggle dark mode by setting data-theme on &lt;html&gt; ─── */
+document.documentElement.setAttribute('data-theme', 'dark');
+document.documentElement.removeAttribute('data-theme'); /* back to light */</pre>
+
+    <div class="group-header">Web — JavaScript / TypeScript</div>
+    <pre class="code-block">// ─── Named ES module exports (resolved values) ───────────────
+import {
+  componentButtonPrimaryBgDefault,
+  componentButtonPrimaryTextDefault,
+  componentButtonMdHeight,
+  componentButtonBorderRadius,
+  semanticContentTextHeading,
+  colorLime500,
+} from './build/web/tokens.js';
+
+// Use in React / vanilla JS
+const buttonStyles = {
+  backgroundColor : componentButtonPrimaryBgDefault,  // '#ACFF0F'
+  color           : componentButtonPrimaryTextDefault, // '#000000'
+  height          : componentButtonMdHeight,           // '36px'
+  borderRadius    : componentButtonBorderRadius,       // '8px'
+};
+
+// TypeScript: values are typed as string
+// For stricter types, add a d.ts file or use the CSS approach.</pre>
+
+    <!-- iOS -->
+    <div class="group-header" id="team-ios">iOS (Swift / UIKit)</div>
+    <div class="usage-note">
+      Copy <strong>build/ios/TokensLight.swift</strong> and <strong>TokensDark.swift</strong>
+      into your Xcode project. Switch between structs based on <code>traitCollection.userInterfaceStyle</code>,
+      or create a wrapper that uses dynamic colors.
+    </div>
+    <pre class="code-block">// ─── TokensLight.swift (auto-generated) ───────────────────────
+import UIKit
+
+public struct TokensLight {
+  public static let colorLime500 = UIColor(red: 0.675, green: 1.000, blue: 0.059, alpha: 1.000)
+  public static let semanticPrimaryBgSolid = UIColor(red: 0.675, green: 1.000, blue: 0.059, alpha: 1.000)
+  public static let componentButtonPrimaryBgDefault = UIColor(red: 0.675, green: 1.000, blue: 0.059, alpha: 1.000)
+  public static let componentButtonBorderRadius: CGFloat = 8
+  // ... hundreds more
+}
+
+// ─── Usage in a UIKit view ─────────────────────────────────────
+class PrimaryButton: UIButton {
+  override func traitCollectionDidChange(_ previous: UITraitCollection?) {
+    super.traitCollectionDidChange(previous)
+    applyTokens()
+  }
+
+  func applyTokens() {
+    let t = traitCollection.userInterfaceStyle == .dark ? TokensDark.self : TokensLight.self
+    backgroundColor    = t.componentButtonPrimaryBgDefault
+    layer.cornerRadius = t.componentButtonBorderRadius
+  }
+}
+
+// ─── Or use UIColor dynamic provider (iOS 13+) ─────────────────
+let brandColor = UIColor { traits in
+  traits.userInterfaceStyle == .dark
+    ? TokensDark.componentButtonPrimaryBgDefault
+    : TokensLight.componentButtonPrimaryBgDefault
+}</pre>
+
+    <!-- Android -->
+    <div class="group-header" id="team-android">Android (XML resources)</div>
+    <div class="usage-note">
+      Place <strong>build/android/values/colors.xml</strong> in <code>res/values/</code>
+      and <strong>build/android/values-night/colors.xml</strong> in <code>res/values-night/</code>.
+      Android automatically switches between them based on system dark mode — no code needed.
+    </div>
+    <pre class="code-block">&lt;!-- build/android/values/colors.xml (light — auto-generated) ──────────────────────────── --&gt;
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;resources&gt;
+  &lt;color name="color_lime_500"&gt;#ACFF0F&lt;/color&gt;
+  &lt;color name="semantic_primary_bg_solid"&gt;#ACFF0F&lt;/color&gt;
+  &lt;color name="component_button_primary_bg_default"&gt;#ACFF0F&lt;/color&gt;
+  &lt;!-- ... --&gt;
+&lt;/resources&gt;
+
+&lt;!-- build/android/values/dimens.xml (auto-generated) ───────────────────────────────── --&gt;
+&lt;resources&gt;
+  &lt;dimen name="component_button_border_radius"&gt;8dp&lt;/dimen&gt;
+  &lt;dimen name="component_button_md_height"&gt;36dp&lt;/dimen&gt;
+  &lt;!-- ... --&gt;
+&lt;/resources&gt;
+
+&lt;!-- Usage in a button style (styles.xml) ────────────────────────────────────────────── --&gt;
+&lt;style name="Widget.App.Button.Primary"&gt;
+  &lt;item name="android:background"&gt;@color/component_button_primary_bg_default&lt;/item&gt;
+  &lt;item name="android:minHeight"&gt;@dimen/component_button_md_height&lt;/item&gt;
+  &lt;item name="android:paddingStart"&gt;@dimen/component_button_md_padding_x&lt;/item&gt;
+&lt;/style&gt;
+
+&lt;!-- Android picks values-night/colors.xml automatically in dark mode ✓ --&gt;</pre>
+
+    <!-- React Native -->
+    <div class="group-header" id="team-rn">React Native</div>
+    <div class="usage-note">
+      Import <strong>build/rn/tokens.js</strong>. The file exports a nested object
+      with fully resolved values. Use with <code>useColorScheme()</code> to handle light/dark
+      — build two rn/tokens files (light + dark) for full mode support.
+    </div>
+    <pre class="code-block">// build/rn/tokens.js (auto-generated, light mode values)
+const tokens = {
+  color: { lime: { "500": "#ACFF0F" }, ... },
+  semantic: {
+    primary: { bg: { solid: "#ACFF0F" } },
+    content: { text: { heading: "#000000" } },
+  },
+  component: {
+    button: {
+      primary: { bg: { default: "#ACFF0F" }, text: { default: "#000000" } },
+      "border-radius": 8,
+      md: { height: 36, "padding-x": 16 },
+    },
+  },
+};
+
+// ─── Usage in a React Native component ────────────────────────
+import { StyleSheet, useColorScheme } from 'react-native';
+import lightTokens from './build/rn/tokens';
+
+function PrimaryButton({ label }) {
+  const scheme = useColorScheme();
+  const t      = scheme === 'dark' ? darkTokens : lightTokens; // swap per mode
+
+  const styles = StyleSheet.create({
+    button: {
+      backgroundColor : t.component.button.primary.bg.default,
+      height          : t.component.button.md.height,
+      paddingHorizontal: t.component.button.md['padding-x'],
+      borderRadius    : t.component.button['border-radius'],
+    },
+    label: {
+      color: t.component.button.primary.text.default,
+    },
+  });
+
+  return &lt;TouchableOpacity style={styles.button}&gt;&lt;Text style={styles.label}&gt;{label}&lt;/Text&gt;&lt;/TouchableOpacity&gt;;
+}</pre>
+  </section>
+
+  <!-- GOVERNANCE -->
+  <section class="section" id="gov-architecture">
+    <div class="section-title">Token Governance</div>
+    <div class="section-desc">Architecture, naming conventions, usage rules, and WCAG AAA compliance for the Hopper token system.</div>
+
+    <div class="gov-stats">
+      <div class="gov-stat"><div class="gov-stat-n">4</div><div class="gov-stat-l">Collections</div></div>
+      <div class="gov-stat"><div class="gov-stat-n">136</div><div class="gov-stat-l">Semantic vars</div></div>
+      <div class="gov-stat"><div class="gov-stat-n">140</div><div class="gov-stat-l">Component vars</div></div>
+      <div class="gov-stat"><div class="gov-stat-n">2</div><div class="gov-stat-l">Theme modes</div></div>
+    </div>
+
+    <!-- Architecture -->
+    <div class="gov-section-title" id="gov-architecture">Architecture</div>
+    <p class="gov-body">Three-tier system. Each tier has one job. Never skip a tier — always resolve through primitives → semantics → component tokens.</p>
+
+    <div class="gov-chain">
+      <span class="gov-chain-label">Token chain:</span>
+      <span class="gov-chip gov-chip-prim">primitives</span>
+      <span class="gov-arrow">→</span>
+      <span class="gov-chip gov-chip-sem">semantics</span>
+      <span class="gov-arrow">→</span>
+      <span class="gov-chip gov-chip-comp">component tokens</span>
+    </div>
+
+    <div class="gov-tiers">
+      <div class="gov-tier">
+        <div class="gov-tier-name">Primitives</div>
+        <div class="gov-tier-meta">90 vars · 1 mode</div>
+        <div class="gov-tier-desc">Raw palette, spacing, and type. No semantic meaning. Never applied directly to components.</div>
+      </div>
+      <div class="gov-tier">
+        <div class="gov-tier-name">Semantics</div>
+        <div class="gov-tier-meta">136 vars · Light + Dark</div>
+        <div class="gov-tier-desc">Role-based design language. Where all color decisions live. Switching mode controls the entire theme.</div>
+      </div>
+      <div class="gov-tier">
+        <div class="gov-tier-name">Component Tokens</div>
+        <div class="gov-tier-meta">140 vars · 1 mode</div>
+        <div class="gov-tier-desc">Per-component structure pointing into semantics. Single mode — theming flows automatically.</div>
+      </div>
+    </div>
+
+    <!-- Naming -->
+    <div class="gov-section-title" id="gov-naming">Token Naming</div>
+    <p class="gov-body">Every semantic token follows a consistent four-segment path. Learning this pattern means you can predict any token name without looking it up.</p>
+
+    <div class="gov-pattern">
+      <span class="gov-seg gov-seg-a">group</span>
+      <span class="gov-sep">/</span>
+      <span class="gov-seg gov-seg-b">role</span>
+      <span class="gov-sep">/</span>
+      <span class="gov-seg gov-seg-c">property</span>
+      <span class="gov-sep">/</span>
+      <span class="gov-seg gov-seg-d">state</span>
+    </div>
+
+    <table class="token-table" style="margin-top:16px">
+      <thead><tr><th>Segment</th><th>What it is</th><th>Values</th></tr></thead>
+      <tbody>
+        <tr><td><code>group</code></td><td>The domain or role category</td><td style="color:var(--text-muted);font-size:12px">surface · content · primary · neutral · status · disabled · selected · focus</td></tr>
+        <tr><td><code>role</code></td><td>Status variant (status/* only)</td><td style="color:var(--text-muted);font-size:12px">error · success · warning · info</td></tr>
+        <tr><td><code>property</code></td><td>What is being styled</td><td style="color:var(--text-muted);font-size:12px">bg · text · icon · border</td></tr>
+        <tr><td><code>state</code></td><td>Visual variant or interaction state</td><td style="color:var(--text-muted);font-size:12px">solid · subtle · solid-hover · subtle-hover</td></tr>
+      </tbody>
+    </table>
+
+    <!-- WCAG -->
+    <div class="gov-section-title" id="gov-wcag">WCAG AAA Compliance</div>
+    <p class="gov-body">All semantic token pairings have been contrast-tested. Use this as the contract for what is and isn't acceptable in the Hopper system.</p>
+
+    <div class="gov-wcag-block gov-wcag-pass">
+      <div class="gov-wcag-header">
+        <span class="gov-wcag-dot gov-wcag-dot-pass"></span>
+        Passes WCAG AAA — use freely
+      </div>
+      <ul class="gov-wcag-list">
+        <li><code>content/text/heading</code> + <code>body</code> on all <code>surface/bg/*</code> — 13:1 to 21:1</li>
+        <li><code>primary/bg/solid</code> + <code>primary/text/solid</code> — 17:1 both modes</li>
+        <li><code>neutral/bg/solid</code> + <code>neutral/text/solid</code> — 9.9:1 both modes</li>
+        <li>All <code>status/*/text/solid</code> on <code>status/*/bg/solid</code> (except warning) — 8:1+</li>
+        <li><code>selected/text</code> on <code>selected/bg</code> — 13.4:1</li>
+        <li><code>focus/ring</code> on canvas — 13.6:1 light · 16.6:1 dark</li>
+        <li><code>content/text/link</code> on <code>surface/bg/default</code> — 13.6:1 both modes</li>
+      </ul>
+    </div>
+
+    <div class="gov-wcag-block gov-wcag-aa">
+      <div class="gov-wcag-header">
+        <span class="gov-wcag-dot gov-wcag-dot-aa"></span>
+        AA only — fine for UI chrome, avoid for body text
+      </div>
+      <ul class="gov-wcag-list">
+        <li><code>status/warning/*</code> solid or subtle pairings — 5.66:1 (yellow physical limit)</li>
+        <li><code>status/error/text/solid</code> on <code>status/error/bg/solid</code> in dark mode — 5.2:1</li>
+        <li><code>content/text/caption</code> on <code>surface/bg/*</code> — 4.5:1 to 5.8:1</li>
+        <li><code>content/text/placeholder</code> on <code>surface/bg/default</code> — 5.06:1 light</li>
+      </ul>
+    </div>
+
+    <div class="gov-wcag-block gov-wcag-fail">
+      <div class="gov-wcag-header">
+        <span class="gov-wcag-dot gov-wcag-dot-fail"></span>
+        Never use — fails WCAG
+      </div>
+      <ul class="gov-wcag-list">
+        <li><code>content/text/placeholder</code> on <code>surface/bg/raised</code> or <code>/sunken</code> — drops below 3:1</li>
+        <li>Any <code>primary/bg/subtle</code> as a standalone selection signal on white — 1.25:1 (invisible)</li>
+        <li>Any primitive color directly on any element — unvalidated</li>
+        <li>Mixing token suffixes: solid text on subtle bg or vice versa</li>
+      </ul>
+    </div>
+
+    <div class="gov-warning-note">
+      ⚠ Warning tokens (yellow) max at AA — this is a physical limit of the yellow hue. For body text in warning contexts, place content on <code>surface/bg/default</code> instead.
+    </div>
+
+    <!-- 7 Rules -->
+    <div class="gov-section-title" id="gov-rules">7 Rules</div>
+    <p class="gov-body">These rules protect the system's integrity, WCAG compliance, and theming correctness.</p>
+
+    <div class="gov-rules-grid">
+      <div class="gov-rule">
+        <div class="gov-rule-header"><span class="gov-rule-num">1</span>Never use primitives directly</div>
+        <div class="gov-rule-desc">Always go through semantics. Primitives have no WCAG validation and bypass the theming system.</div>
+      </div>
+      <div class="gov-rule">
+        <div class="gov-rule-header"><span class="gov-rule-num">2</span>Never mix token suffix pairs</div>
+        <div class="gov-rule-desc">solid text only on solid bg. subtle text only on subtle bg. Never cross-pair suffixes.</div>
+      </div>
+      <div class="gov-rule">
+        <div class="gov-rule-header"><span class="gov-rule-num">3</span>No hover states on disabled</div>
+        <div class="gov-rule-desc">Disabled elements cannot be hovered. Those tokens do not exist by design.</div>
+      </div>
+      <div class="gov-rule">
+        <div class="gov-rule-header"><span class="gov-rule-num">4</span>Lime tints need a border</div>
+        <div class="gov-rule-desc"><code>primary/bg/subtle</code> is 1.25:1 on white — invisible alone. Always pair with <code>selected/border</code> as the real signal.</div>
+      </div>
+      <div class="gov-rule">
+        <div class="gov-rule-header"><span class="gov-rule-num">5</span>Focus ring: 2px minimum</div>
+        <div class="gov-rule-desc">Use <code>border-width/md</code>. Always include <code>focus/ring-offset</code> to create the gap between element and ring.</div>
+      </div>
+      <div class="gov-rule">
+        <div class="gov-rule-header"><span class="gov-rule-num">6</span>Dark mode lives in semantics only</div>
+        <div class="gov-rule-desc">Component tokens stay single-mode. Switch the semantics collection mode to theme the entire UI.</div>
+      </div>
+      <div class="gov-rule">
+        <div class="gov-rule-header"><span class="gov-rule-num">7</span>Re-check WCAG after palette changes</div>
+        <div class="gov-rule-desc">Run the contrast audit script any time a primitive value is updated.</div>
+      </div>
+    </div>
+
+    <!-- Known Issues -->
+    <div class="gov-section-title" id="gov-issues">Known Issues</div>
+
+    <div class="gov-issue">
+      <div class="gov-issue-header">
+        <span class="gov-badge gov-badge-medium">Medium</span>
+        <code>surface/border/default → foundation/white</code>
+      </div>
+      <div class="gov-issue-desc">A white border on a white surface is invisible. Review intended use before changing — may need <code>gray/200</code>.</div>
+    </div>
+    <div class="gov-issue">
+      <div class="gov-issue-header">
+        <span class="gov-badge gov-badge-low">Low</span>
+        <code>content/text/link-hover</code> = same as link in light
+      </div>
+      <div class="gov-issue-desc">Hover state uses underline, not color change. Intentional — document for engineers implementing in code.</div>
+    </div>
+    <div class="gov-issue">
+      <div class="gov-issue-header">
+        <span class="gov-badge gov-badge-low">Low</span>
+        <code>font-weight/Semi Bold</code> has a space
+      </div>
+      <div class="gov-issue-desc">Inconsistent with Regular and Medium. Rename to <code>SemiBold</code> if tooling is case-sensitive.</div>
+    </div>
+    <div class="gov-issue">
+      <div class="gov-issue-header">
+        <span class="gov-badge gov-badge-accepted">Accepted</span>
+        Warning tokens max at AA
+      </div>
+      <div class="gov-issue-desc">Yellow hue physical limit. Avoid warning text on yellow bg for body copy. See WCAG section.</div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section class="section" id="comp-button">
+    <div class="section-title">Component Tokens</div>
+    <div class="section-desc">Design decisions scoped to individual components. These alias semantic tokens.</div>
+
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="btn-comp-light" onclick="setCompMode('Light mode')">Light mode</button>
+      <button class="mode-btn" id="btn-comp-dark" onclick="setCompMode('Dark mode')">Dark mode</button>
+    </div>
+
+    <div class="group-header">Button</div>
+    <div id="comp-button-list" class="token-table-wrap"></div>
+
+    <div class="group-header" id="comp-input">Input</div>
+    <div id="comp-input-list" class="token-table-wrap"></div>
+
+    <div class="group-header" id="comp-badge">Badge</div>
+    <div id="comp-badge-list" class="token-table-wrap"></div>
+
+    <div class="group-header" id="comp-alert">Alert</div>
+    <div id="comp-alert-list" class="token-table-wrap"></div>
+
+    <div class="group-header" id="comp-checkbox">Checkbox</div>
+    <div id="comp-checkbox-list" class="token-table-wrap"></div>
+
+    <div class="group-header" id="comp-toggle">Toggle</div>
+    <div id="comp-toggle-list" class="token-table-wrap"></div>
+  </section>
+</main>
+
+<script>
+// ─────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────
+const DATA = {"version":"1.0.4","metadata":{},"collections":[{"name":"primitives","modes":[{"name":"Mode 1","variables":[{"name":"foundation/white","type":"color","isAlias":false,"value":"#FFFFFF"},{"name":"foundation/black","type":"color","isAlias":false,"value":"#000000"},{"name":"lime/50","type":"color","isAlias":false,"value":"#E0E9D1"},{"name":"lime/100","type":"color","isAlias":false,"value":"#DBECBC"},{"name":"lime/200","type":"color","isAlias":false,"value":"#D0F191"},{"name":"lime/300","type":"color","isAlias":false,"value":"#C3F565"},{"name":"lime/400","type":"color","isAlias":false,"value":"#B7FA3A"},{"name":"lime/500","type":"color","isAlias":false,"value":"#ACFF0F"},{"name":"lime/600","type":"color","isAlias":false,"value":"#89CC0C"},{"name":"lime/700","type":"color","isAlias":false,"value":"#679909"},{"name":"lime/800","type":"color","isAlias":false,"value":"#456606"},{"name":"lime/900","type":"color","isAlias":false,"value":"#223303"},{"name":"purple/50","type":"color","isAlias":false,"value":"#D9D1E9"},{"name":"purple/100","type":"color","isAlias":false,"value":"#CDBCEC"},{"name":"purple/200","type":"color","isAlias":false,"value":"#B291F1"},{"name":"purple/300","type":"color","isAlias":false,"value":"#9765F5"},{"name":"purple/400","type":"color","isAlias":false,"value":"#7C3AFA"},{"name":"purple/500","type":"color","isAlias":false,"value":"#620FFF"},{"name":"purple/600","type":"color","isAlias":false,"value":"#4E0CCC"},{"name":"purple/700","type":"color","isAlias":false,"value":"#3B0999"},{"name":"purple/800","type":"color","isAlias":false,"value":"#270666"},{"name":"purple/900","type":"color","isAlias":false,"value":"#140333"},{"name":"yellow/50","type":"color","isAlias":false,"value":"#E9E5D1"},{"name":"yellow/100","type":"color","isAlias":false,"value":"#ECE5BC"},{"name":"yellow/200","type":"color","isAlias":false,"value":"#F1E291"},{"name":"yellow/300","type":"color","isAlias":false,"value":"#F5DF65"},{"name":"yellow/400","type":"color","isAlias":false,"value":"#FADC3A"},{"name":"yellow/500","type":"color","isAlias":false,"value":"#FFDA0F"},{"name":"yellow/600","type":"color","isAlias":false,"value":"#CCAE0C"},{"name":"yellow/700","type":"color","isAlias":false,"value":"#998309"},{"name":"yellow/800","type":"color","isAlias":false,"value":"#665706"},{"name":"yellow/900","type":"color","isAlias":false,"value":"#332C03"},{"name":"red/50","type":"color","isAlias":false,"value":"#E9D1D4"},{"name":"red/100","type":"color","isAlias":false,"value":"#ECBCC3"},{"name":"red/200","type":"color","isAlias":false,"value":"#F191A0"},{"name":"red/300","type":"color","isAlias":false,"value":"#F5657B"},{"name":"red/400","type":"color","isAlias":false,"value":"#FA3A58"},{"name":"red/500","type":"color","isAlias":false,"value":"#FF0F34"},{"name":"red/600","type":"color","isAlias":false,"value":"#CC0C2A"},{"name":"red/700","type":"color","isAlias":false,"value":"#99091F"},{"name":"red/800","type":"color","isAlias":false,"value":"#660615"},{"name":"red/900","type":"color","isAlias":false,"value":"#33030A"},{"name":"blue/50","type":"color","isAlias":false,"value":"#D1E0E9"},{"name":"blue/100","type":"color","isAlias":false,"value":"#BCDBEC"},{"name":"blue/200","type":"color","isAlias":false,"value":"#91D0F1"},{"name":"blue/300","type":"color","isAlias":false,"value":"#65C3F5"},{"name":"blue/400","type":"color","isAlias":false,"value":"#3AB8FA"},{"name":"blue/500","type":"color","isAlias":false,"value":"#0FACFF"},{"name":"blue/600","type":"color","isAlias":false,"value":"#0C8ACC"},{"name":"blue/700","type":"color","isAlias":false,"value":"#096799"},{"name":"blue/800","type":"color","isAlias":false,"value":"#064566"},{"name":"blue/900","type":"color","isAlias":false,"value":"#032233"},{"name":"gray/50","type":"color","isAlias":false,"value":"#DADADA"},{"name":"gray/100","type":"color","isAlias":false,"value":"#CECFCE"},{"name":"gray/200","type":"color","isAlias":false,"value":"#B6B8B5"},{"name":"gray/300","type":"color","isAlias":false,"value":"#9C9F9C"},{"name":"gray/400","type":"color","isAlias":false,"value":"#848883"},{"name":"gray/500","type":"color","isAlias":false,"value":"#6B706A"},{"name":"gray/600","type":"color","isAlias":false,"value":"#565A55"},{"name":"gray/700","type":"color","isAlias":false,"value":"#404340"},{"name":"gray/800","type":"color","isAlias":false,"value":"#2B2D2A"},{"name":"gray/900","type":"color","isAlias":false,"value":"#151615"},{"name":"green/50","type":"color","isAlias":false,"value":"#D6D8D3"},{"name":"green/100","type":"color","isAlias":false,"value":"#C8CBC1"},{"name":"green/200","type":"color","isAlias":false,"value":"#A9B09C"},{"name":"green/300","type":"color","isAlias":false,"value":"#889375"},{"name":"green/400","type":"color","isAlias":false,"value":"#697850"},{"name":"green/500","type":"color","isAlias":false,"value":"#4A5C2A"},{"name":"green/600","type":"color","isAlias":false,"value":"#3B4A22"},{"name":"green/700","type":"color","isAlias":false,"value":"#2C3719"},{"name":"green/800","type":"color","isAlias":false,"value":"#1E2511"},{"name":"green/900","type":"color","isAlias":false,"value":"#0F1208"},{"name":"font-family/font","type":"string","isAlias":false,"value":"Geist"},{"name":"font-weight/Regular","type":"string","isAlias":false,"value":"Regular"},{"name":"font-weight/Medium","type":"string","isAlias":false,"value":"Medium"},{"name":"font-weight/Semi Bold","type":"string","isAlias":false,"value":"Semi Bold"},{"name":"scale/0","type":"number","isAlias":false,"value":0},{"name":"scale/1","type":"number","isAlias":false,"value":1},{"name":"scale/2","type":"number","isAlias":false,"value":2},{"name":"scale/4","type":"number","isAlias":false,"value":4},{"name":"scale/8","type":"number","isAlias":false,"value":8},{"name":"scale/12","type":"number","isAlias":false,"value":12},{"name":"scale/16","type":"number","isAlias":false,"value":16},{"name":"scale/20","type":"number","isAlias":false,"value":20},{"name":"scale/24","type":"number","isAlias":false,"value":24},{"name":"scale/28","type":"number","isAlias":false,"value":28},{"name":"scale/32","type":"number","isAlias":false,"value":32},{"name":"scale/36","type":"number","isAlias":false,"value":36},{"name":"scale/48","type":"number","isAlias":false,"value":48},{"name":"scale/64","type":"number","isAlias":false,"value":64}]}]},{"name":"semantics","modes":[{"name":"Light mode","variables":[{"name":"content/text/heading","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"content/text/body","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"content/text/caption","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/700"}},{"name":"content/text/placeholder","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/500"}},{"name":"surface/bg/default","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"surface/bg/raised","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/100"}},{"name":"surface/bg/sunken","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"surface/bg/brand","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/500"}},{"name":"surface/bg/brand-subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/50"}},{"name":"surface/border/default","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"surface/border/raised","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/100"}},{"name":"surface/border/sunken","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"surface/border/brand","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/500"}},{"name":"surface/border/brand-subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/50"}},{"name":"primary/bg/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/500"}},{"name":"primary/bg/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/600"}},{"name":"primary/border/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/500"}},{"name":"primary/border/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/600"}},{"name":"status/error/text/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/error/text/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"primary/text/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"primary/text/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"status/error/bg/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/700"}},{"name":"status/error/bg/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/900"}},{"name":"status/error/bg/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/50"}},{"name":"status/error/bg/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/100"}},{"name":"status/error/border/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/700"}},{"name":"status/error/border/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/900"}},{"name":"status/error/border/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/50"}},{"name":"status/error/border/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/100"}},{"name":"status/error/text/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/800"}},{"name":"status/error/text/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/900"}},{"name":"status/success/bg/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/700"}},{"name":"status/success/bg/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/800"}},{"name":"status/success/bg/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/50"}},{"name":"status/success/bg/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/100"}},{"name":"status/success/border/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/700"}},{"name":"status/success/border/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/800"}},{"name":"status/success/border/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/50"}},{"name":"status/success/border/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/100"}},{"name":"status/success/text/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/500"}},{"name":"status/success/text/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/600"}},{"name":"status/success/text/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/700"}},{"name":"status/success/text/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/800"}},{"name":"status/info/bg/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/800"}},{"name":"status/info/bg/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/900"}},{"name":"status/info/bg/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/50"}},{"name":"status/info/bg/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/100"}},{"name":"status/info/border/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/800"}},{"name":"status/info/border/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/900"}},{"name":"status/info/border/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/50"}},{"name":"status/info/border/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/100"}},{"name":"status/info/text/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/info/icon/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/info/icon/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/info/icon/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/800"}},{"name":"status/info/icon/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/900"}},{"name":"status/info/text/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/info/text/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/800"}},{"name":"status/info/text/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/900"}},{"name":"status/warning/bg/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/800"}},{"name":"status/warning/border/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/800"}},{"name":"status/warning/border/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/900"}},{"name":"status/warning/border/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/50"}},{"name":"status/warning/border/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/100"}},{"name":"status/warning/bg/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/900"}},{"name":"status/warning/bg/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/50"}},{"name":"status/warning/bg/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/100"}},{"name":"status/warning/text/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/warning/text/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/warning/text/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/800"}},{"name":"status/warning/text/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/900"}},{"name":"neutral/bg/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/800"}},{"name":"neutral/bg/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/900"}},{"name":"neutral/bg/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"neutral/bg/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/100"}},{"name":"neutral/border/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/800"}},{"name":"neutral/border/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/900"}},{"name":"neutral/border/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"neutral/border/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/100"}},{"name":"neutral/text/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/800"}},{"name":"neutral/text/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/900"}},{"name":"neutral/text/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"neutral/text/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/100"}},{"name":"disabled/bg/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/700"}},{"name":"disabled/bg/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"disabled/border/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/700"}},{"name":"disabled/border/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"disabled/text/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/700"}},{"name":"disabled/text/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"content/icon/strong","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"content/icon/default","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"content/icon/muted","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/600"}},{"name":"primary/icon/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"content/icon/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/500"}},{"name":"primary/icon/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"status/error/icon/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/error/icon/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/error/icon/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/700"}},{"name":"status/error/icon/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/900"}},{"name":"status/success/icon/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/500"}},{"name":"status/success/icon/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/600"}},{"name":"status/success/icon/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/700"}},{"name":"status/success/icon/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/800"}},{"name":"status/warning/icon/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/warning/icon/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/warning/icon/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/800"}},{"name":"status/warning/icon/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/900"}},{"name":"neutral/icon/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/800"}},{"name":"neutral/icon/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/900"}},{"name":"neutral/icon/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"neutral/icon/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/100"}},{"name":"disabled/icon/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/700"}},{"name":"disabled/icon/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"selected/bg","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/100"}},{"name":"selected/bg-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/200"}},{"name":"selected/text","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"selected/icon","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"selected/border","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/900"}},{"name":"focus/ring","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/900"}},{"name":"focus/ring-offset","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"border-radius/none","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/0"}},{"name":"border-radius/sm","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/4"}},{"name":"border-radius/md","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/8"}},{"name":"border-radius/lg","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/16"}},{"name":"border-width/sm","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/1"}},{"name":"border-width/md","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/2"}},{"name":"content/text/link","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/900"}},{"name":"content/text/link-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/900"}},{"name":"surface/bg/overlay","type":"color","isAlias":false,"value":"#00000080"},{"name":"content/text/on-brand","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"content/icon/on-brand","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"content/text/on-brand-subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"content/icon/on-brand-subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"content/text/inverse","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"content/icon/inverse","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"surface/bg/accent","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/900"}},{"name":"surface/border/accent","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/900"}},{"name":"content/text/on-accent","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/500"}}]},{"name":"Dark mode","variables":[{"name":"content/text/heading","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"content/text/body","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"content/text/caption","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/300"}},{"name":"content/text/placeholder","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/500"}},{"name":"surface/bg/default","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"surface/bg/raised","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/800"}},{"name":"surface/bg/sunken","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/900"}},{"name":"surface/bg/brand","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/500"}},{"name":"surface/bg/brand-subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/50"}},{"name":"surface/border/default","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"surface/border/raised","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/800"}},{"name":"surface/border/sunken","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/900"}},{"name":"surface/border/brand","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/500"}},{"name":"surface/border/brand-subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/50"}},{"name":"primary/bg/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/500"}},{"name":"primary/bg/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/600"}},{"name":"primary/border/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/500"}},{"name":"primary/border/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/600"}},{"name":"status/error/text/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/700"}},{"name":"status/error/text/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/900"}},{"name":"primary/text/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"primary/text/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"status/error/bg/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/100"}},{"name":"status/error/bg/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/50"}},{"name":"status/error/bg/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/700"}},{"name":"status/error/bg/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/900"}},{"name":"status/error/border/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/100"}},{"name":"status/error/border/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/50"}},{"name":"status/error/border/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/700"}},{"name":"status/error/border/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/900"}},{"name":"status/error/text/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/error/text/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/success/bg/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/50"}},{"name":"status/success/bg/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/100"}},{"name":"status/success/bg/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/700"}},{"name":"status/success/bg/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/800"}},{"name":"status/success/border/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/50"}},{"name":"status/success/border/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/100"}},{"name":"status/success/border/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/700"}},{"name":"status/success/border/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/800"}},{"name":"status/success/text/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/700"}},{"name":"status/success/text/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/800"}},{"name":"status/success/text/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/500"}},{"name":"status/success/text/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/600"}},{"name":"status/info/bg/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/50"}},{"name":"status/info/bg/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/100"}},{"name":"status/info/bg/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/800"}},{"name":"status/info/bg/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/900"}},{"name":"status/info/border/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/50"}},{"name":"status/info/border/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/100"}},{"name":"status/info/border/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/800"}},{"name":"status/info/border/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/900"}},{"name":"status/info/text/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/800"}},{"name":"status/info/icon/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/800"}},{"name":"status/info/icon/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/900"}},{"name":"status/info/icon/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/50"}},{"name":"status/info/icon/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/100"}},{"name":"status/info/text/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/900"}},{"name":"status/info/text/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/50"}},{"name":"status/info/text/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"blue/100"}},{"name":"status/warning/bg/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/50"}},{"name":"status/warning/border/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/50"}},{"name":"status/warning/border/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/100"}},{"name":"status/warning/border/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/800"}},{"name":"status/warning/border/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/900"}},{"name":"status/warning/bg/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/100"}},{"name":"status/warning/bg/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/800"}},{"name":"status/warning/bg/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/900"}},{"name":"status/warning/text/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/800"}},{"name":"status/warning/text/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/900"}},{"name":"status/warning/text/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/warning/text/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"neutral/bg/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"neutral/bg/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/100"}},{"name":"neutral/bg/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/800"}},{"name":"neutral/bg/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/900"}},{"name":"neutral/border/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"neutral/border/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/100"}},{"name":"neutral/border/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/800"}},{"name":"neutral/border/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/900"}},{"name":"neutral/text/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"neutral/text/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/100"}},{"name":"neutral/text/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/800"}},{"name":"neutral/text/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/900"}},{"name":"disabled/bg/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"disabled/bg/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/700"}},{"name":"disabled/border/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"disabled/border/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/700"}},{"name":"disabled/text/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"disabled/text/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/800"}},{"name":"content/icon/strong","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"content/icon/default","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"content/icon/muted","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/400"}},{"name":"primary/icon/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"content/icon/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/500"}},{"name":"primary/icon/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"status/error/icon/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/700"}},{"name":"status/error/icon/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"red/900"}},{"name":"status/error/icon/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/error/icon/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/success/icon/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/700"}},{"name":"status/success/icon/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"green/800"}},{"name":"status/success/icon/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/500"}},{"name":"status/success/icon/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/600"}},{"name":"status/warning/icon/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/800"}},{"name":"status/warning/icon/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"yellow/900"}},{"name":"status/warning/icon/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"status/warning/icon/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"neutral/icon/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/50"}},{"name":"neutral/icon/subtle-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/100"}},{"name":"neutral/icon/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/900"}},{"name":"neutral/icon/solid-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/900"}},{"name":"disabled/icon/subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/100"}},{"name":"disabled/icon/solid","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/800"}},{"name":"selected/bg","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/800"}},{"name":"selected/bg-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"gray/700"}},{"name":"selected/text","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"selected/icon","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"selected/border","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/300"}},{"name":"focus/ring","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/300"}},{"name":"focus/ring-offset","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"border-radius/none","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/0"}},{"name":"border-radius/sm","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/4"}},{"name":"border-radius/md","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/8"}},{"name":"border-radius/lg","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/16"}},{"name":"border-width/sm","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/1"}},{"name":"border-width/md","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/2"}},{"name":"content/text/link","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/300"}},{"name":"content/text/link-hover","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/200"}},{"name":"surface/bg/overlay","type":"color","isAlias":false,"value":"#00000099"},{"name":"content/text/on-brand","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"content/icon/on-brand","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/white"}},{"name":"content/text/on-brand-subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"content/icon/on-brand-subtle","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"content/text/inverse","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"content/icon/inverse","type":"color","isAlias":true,"value":{"collection":"primitives","name":"foundation/black"}},{"name":"surface/bg/accent","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/50"}},{"name":"surface/border/accent","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/50"}},{"name":"content/text/on-accent","type":"color","isAlias":true,"value":{"collection":"primitives","name":"lime/900"}}]}]},{"name":"responsive","modes":[{"name":"Desktop","variables":[{"name":"h1/font-size","type":"number","isAlias":false,"value":64},{"name":"h1/line-height","type":"number","isAlias":false,"value":80},{"name":"h2/font-size","type":"number","isAlias":false,"value":52},{"name":"h2/line-height","type":"number","isAlias":false,"value":64},{"name":"h3/font-size","type":"number","isAlias":false,"value":40},{"name":"h3/line-height","type":"number","isAlias":false,"value":48},{"name":"h4/font-size","type":"number","isAlias":false,"value":32},{"name":"h4/line-height","type":"number","isAlias":false,"value":40},{"name":"h5/font-size","type":"number","isAlias":false,"value":28},{"name":"h5/line-height","type":"number","isAlias":false,"value":36},{"name":"h6/font-size","type":"number","isAlias":false,"value":20},{"name":"h6/line-height","type":"number","isAlias":false,"value":24},{"name":"paragraph-lg/font-size","type":"number","isAlias":false,"value":24},{"name":"paragraph-md/font-size","type":"number","isAlias":false,"value":20},{"name":"paragraph-sm/font-size","type":"number","isAlias":false,"value":16},{"name":"paragraph-xsm/font-size","type":"number","isAlias":false,"value":14}]},{"name":"Tablet","variables":[{"name":"h1/font-size","type":"number","isAlias":false,"value":60},{"name":"h2/font-size","type":"number","isAlias":false,"value":48},{"name":"h3/font-size","type":"number","isAlias":false,"value":36},{"name":"h4/font-size","type":"number","isAlias":false,"value":32},{"name":"h5/font-size","type":"number","isAlias":false,"value":24},{"name":"h6/font-size","type":"number","isAlias":false,"value":20},{"name":"paragraph-lg/font-size","type":"number","isAlias":false,"value":24},{"name":"paragraph-md/font-size","type":"number","isAlias":false,"value":20},{"name":"paragraph-sm/font-size","type":"number","isAlias":false,"value":16},{"name":"paragraph-xsm/font-size","type":"number","isAlias":false,"value":12}]},{"name":"Mobile","variables":[{"name":"h1/font-size","type":"number","isAlias":false,"value":52},{"name":"h2/font-size","type":"number","isAlias":false,"value":40},{"name":"h3/font-size","type":"number","isAlias":false,"value":32},{"name":"h4/font-size","type":"number","isAlias":false,"value":28},{"name":"h5/font-size","type":"number","isAlias":false,"value":20},{"name":"h6/font-size","type":"number","isAlias":false,"value":16},{"name":"paragraph-lg/font-size","type":"number","isAlias":false,"value":24},{"name":"paragraph-md/font-size","type":"number","isAlias":false,"value":20},{"name":"paragraph-sm/font-size","type":"number","isAlias":false,"value":16},{"name":"paragraph-xsm/font-size","type":"number","isAlias":false,"value":14}]}]},{"name":"component tokens","modes":[{"name":"Mode 1","variables":[{"name":"button/primary/bg/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"primary/bg/solid"}},{"name":"button/primary/bg/hover","type":"color","isAlias":true,"value":{"collection":"semantics","name":"primary/bg/solid-hover"}},{"name":"button/primary/bg/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/bg/solid"}},{"name":"button/primary/text/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"primary/text/solid"}},{"name":"button/primary/text/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/text/solid"}},{"name":"button/primary/border/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"primary/border/solid"}},{"name":"button/primary/border/hover","type":"color","isAlias":true,"value":{"collection":"semantics","name":"primary/border/solid-hover"}},{"name":"button/neutral/bg/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"neutral/bg/solid"}},{"name":"button/neutral/bg/hover","type":"color","isAlias":true,"value":{"collection":"semantics","name":"neutral/bg/solid-hover"}},{"name":"button/neutral/bg/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/bg/solid"}},{"name":"button/neutral/text/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"neutral/text/solid"}},{"name":"button/neutral/text/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/text/solid"}},{"name":"button/neutral/border/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"neutral/border/solid"}},{"name":"button/neutral/border/hover","type":"color","isAlias":true,"value":{"collection":"semantics","name":"neutral/border/solid-hover"}},{"name":"button/ghost/bg/hover","type":"color","isAlias":true,"value":{"collection":"semantics","name":"neutral/bg/subtle"}},{"name":"button/ghost/bg/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/bg/subtle"}},{"name":"button/ghost/text/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"content/text/heading"}},{"name":"button/ghost/text/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/text/subtle"}},{"name":"button/destructive/bg/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/error/bg/solid"}},{"name":"button/destructive/bg/hover","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/error/bg/solid-hover"}},{"name":"button/destructive/bg/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/bg/solid"}},{"name":"button/destructive/text/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/error/text/solid"}},{"name":"button/destructive/text/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/text/solid"}},{"name":"button/destructive/border/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/error/border/solid"}},{"name":"button/destructive/border/hover","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/error/border/solid-hover"}},{"name":"button/sm/height","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/32"}},{"name":"button/sm/padding-x","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/12"}},{"name":"button/md/height","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/36"}},{"name":"button/md/padding-x","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/16"}},{"name":"button/lg/height","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/48"}},{"name":"button/lg/padding-x","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/24"}},{"name":"button/border-radius","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/8"}},{"name":"input/bg/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"surface/bg/default"}},{"name":"input/bg/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/bg/subtle"}},{"name":"input/bg/error","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/error/bg/subtle"}},{"name":"input/border/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"neutral/border/subtle"}},{"name":"input/border/hover","type":"color","isAlias":true,"value":{"collection":"semantics","name":"neutral/border/solid"}},{"name":"input/border/focus","type":"color","isAlias":true,"value":{"collection":"semantics","name":"primary/border/solid"}},{"name":"input/border/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/border/subtle"}},{"name":"input/border/error","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/error/border/solid"}},{"name":"input/text/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"content/text/heading"}},{"name":"input/text/placeholder","type":"color","isAlias":true,"value":{"collection":"semantics","name":"content/text/placeholder"}},{"name":"input/text/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/text/subtle"}},{"name":"input/label/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"content/text/body"}},{"name":"input/label/error","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/error/text/subtle"}},{"name":"input/label/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/text/subtle"}},{"name":"input/helper/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"content/text/caption"}},{"name":"input/helper/error","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/error/text/subtle"}},{"name":"input/sm/height","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/32"}},{"name":"input/md/height","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/36"}},{"name":"input/lg/height","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/48"}},{"name":"input/padding-x","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/12"}},{"name":"input/border-radius","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/8"}},{"name":"badge/primary/bg/solid","type":"color","isAlias":true,"value":{"collection":"semantics","name":"primary/bg/solid"}},{"name":"badge/primary/text/solid","type":"color","isAlias":true,"value":{"collection":"semantics","name":"primary/text/solid"}},{"name":"badge/primary/border/solid","type":"color","isAlias":true,"value":{"collection":"semantics","name":"primary/border/solid"}},{"name":"badge/neutral/bg/solid","type":"color","isAlias":true,"value":{"collection":"semantics","name":"neutral/bg/solid"}},{"name":"badge/neutral/text/solid","type":"color","isAlias":true,"value":{"collection":"semantics","name":"neutral/text/solid"}},{"name":"badge/neutral/border/solid","type":"color","isAlias":true,"value":{"collection":"semantics","name":"neutral/border/solid"}},{"name":"badge/error/bg/solid","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/error/bg/solid"}},{"name":"badge/error/text/solid","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/error/text/solid"}},{"name":"badge/success/bg/solid","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/success/bg/solid"}},{"name":"badge/success/text/solid","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/success/text/solid"}},{"name":"badge/warning/bg/solid","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/warning/bg/solid"}},{"name":"badge/warning/text/solid","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/warning/text/solid"}},{"name":"badge/info/bg/solid","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/info/bg/solid"}},{"name":"badge/info/text/solid","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/info/text/solid"}},{"name":"badge/border-radius","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/36"}},{"name":"badge/padding-x","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/8"}},{"name":"badge/padding-y","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/4"}},{"name":"alert/error/bg","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/error/bg/subtle"}},{"name":"alert/error/border","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/error/border/subtle"}},{"name":"alert/error/text","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/error/text/subtle"}},{"name":"alert/success/bg","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/success/bg/subtle"}},{"name":"alert/success/border","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/success/border/subtle"}},{"name":"alert/success/text","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/success/text/subtle"}},{"name":"alert/warning/bg","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/warning/bg/subtle"}},{"name":"alert/warning/border","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/warning/border/subtle"}},{"name":"alert/warning/text","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/warning/text/subtle"}},{"name":"alert/info/bg","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/info/bg/subtle"}},{"name":"alert/info/border","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/info/border/subtle"}},{"name":"alert/info/text","type":"color","isAlias":true,"value":{"collection":"semantics","name":"status/info/text/subtle"}},{"name":"alert/title","type":"color","isAlias":true,"value":{"collection":"semantics","name":"content/text/heading"}},{"name":"alert/description","type":"color","isAlias":true,"value":{"collection":"semantics","name":"content/text/body"}},{"name":"alert/border-radius","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/8"}},{"name":"alert/padding","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/16"}},{"name":"checkbox/bg/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"surface/bg/default"}},{"name":"checkbox/bg/checked","type":"color","isAlias":true,"value":{"collection":"semantics","name":"primary/bg/solid"}},{"name":"checkbox/bg/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/bg/subtle"}},{"name":"checkbox/border/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"neutral/border/solid"}},{"name":"checkbox/border/hover","type":"color","isAlias":true,"value":{"collection":"semantics","name":"primary/border/solid"}},{"name":"checkbox/border/checked","type":"color","isAlias":true,"value":{"collection":"semantics","name":"primary/border/solid"}},{"name":"checkbox/border/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/border/subtle"}},{"name":"checkbox/check/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"primary/text/solid"}},{"name":"checkbox/label/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"content/text/body"}},{"name":"checkbox/label/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/text/subtle"}},{"name":"checkbox/size","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/16"}},{"name":"checkbox/border-radius","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/4"}},{"name":"toggle/track/bg/off","type":"color","isAlias":true,"value":{"collection":"semantics","name":"neutral/bg/solid"}},{"name":"toggle/track/bg/on","type":"color","isAlias":true,"value":{"collection":"semantics","name":"primary/bg/solid"}},{"name":"toggle/track/bg/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/bg/solid"}},{"name":"toggle/thumb/bg","type":"color","isAlias":true,"value":{"collection":"semantics","name":"surface/bg/default"}},{"name":"toggle/label/default","type":"color","isAlias":true,"value":{"collection":"semantics","name":"content/text/body"}},{"name":"toggle/label/disabled","type":"color","isAlias":true,"value":{"collection":"semantics","name":"disabled/text/subtle"}},{"name":"toggle/width","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/32"}},{"name":"toggle/thumb-size","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/16"}},{"name":"toggle/border-radius","type":"number","isAlias":true,"value":{"collection":"primitives","name":"scale/36"}}]}]},{"name":"Typography","modes":[{"name":"Style","variables":[{"name":"Headings/H1","type":"typography","isAlias":false,"value":{"fontSize":64,"fontFamily":"Geist","fontWeight":"Medium","lineHeight":80}},{"name":"Headings/H2","type":"typography","isAlias":false,"value":{"fontSize":52,"fontFamily":"Geist","fontWeight":"Medium","lineHeight":64}},{"name":"Headings/H3","type":"typography","isAlias":false,"value":{"fontSize":40,"fontFamily":"Geist","fontWeight":"Medium","lineHeight":48}},{"name":"Headings/H4","type":"typography","isAlias":false,"value":{"fontSize":32,"fontFamily":"Geist","fontWeight":"Medium","lineHeight":40}},{"name":"Headings/H5","type":"typography","isAlias":false,"value":{"fontSize":28,"fontFamily":"Geist","fontWeight":"Medium","lineHeight":36}},{"name":"Headings/H6","type":"typography","isAlias":false,"value":{"fontSize":20,"fontFamily":"Geist","fontWeight":"Medium","lineHeight":24}},{"name":"Body/xsm-regular","type":"typography","isAlias":false,"value":{"fontSize":14,"fontFamily":"Geist","fontWeight":"Regular","lineHeight":20}},{"name":"Body/xsm-medium","type":"typography","isAlias":false,"value":{"fontSize":14,"fontFamily":"Geist","fontWeight":"Medium","lineHeight":20}},{"name":"Body/xsm-semi-bold","type":"typography","isAlias":false,"value":{"fontSize":14,"fontFamily":"Geist","fontWeight":"SemiBold","lineHeight":20}},{"name":"Body/sm-regular","type":"typography","isAlias":false,"value":{"fontSize":16,"fontFamily":"Geist","fontWeight":"Regular","lineHeight":24}},{"name":"Body/sm-medium","type":"typography","isAlias":false,"value":{"fontSize":16,"fontFamily":"Geist","fontWeight":"Medium","lineHeight":24}},{"name":"Body/sm-semi-bold","type":"typography","isAlias":false,"value":{"fontSize":16,"fontFamily":"Geist","fontWeight":"SemiBold","lineHeight":24}},{"name":"Body/md-regular","type":"typography","isAlias":false,"value":{"fontSize":20,"fontFamily":"Geist","fontWeight":"Regular","lineHeight":32}},{"name":"Body/md-medium","type":"typography","isAlias":false,"value":{"fontSize":20,"fontFamily":"Geist","fontWeight":"Medium","lineHeight":32}},{"name":"Body/md-semi-bold","type":"typography","isAlias":false,"value":{"fontSize":20,"fontFamily":"Geist","fontWeight":"SemiBold","lineHeight":32}},{"name":"Body/lg-regular","type":"typography","isAlias":false,"value":{"fontSize":24,"fontFamily":"Geist","fontWeight":"Regular","lineHeight":36}},{"name":"Body/lg-medium","type":"typography","isAlias":false,"value":{"fontSize":24,"fontFamily":"Geist","fontWeight":"Medium","lineHeight":36}},{"name":"Body/lg-semi-bold","type":"typography","isAlias":false,"value":{"fontSize":24,"fontFamily":"Geist","fontWeight":"SemiBold","lineHeight":36}}]}]}]};
+
+// ─────────────────────────────────────────────
+// HELPERS
+// ─────────────────────────────────────────────
+let semanticMode = 'Light mode';
+let compMode = 'Light mode';
+
+function getPrimitiveMap() {
+  const map = {};
+  const primCol = DATA.collections.find(c => c.name === 'primitives');
+  primCol.modes[0].variables.forEach(v => { map[v.name] = v.value; });
+  return map;
+}
+const PRIM = getPrimitiveMap();
+
+function resolveValue(val, semMode) {
+  if (typeof val === 'string' || typeof val === 'number') return val;
+  if (!val || !val.collection) return val;
+  if (val.collection === 'primitives') return PRIM[val.name];
+  if (val.collection === 'semantics') {
+    const semCol = DATA.collections.find(c => c.name === 'semantics');
+    const mode = semCol.modes.find(m => m.name === semMode) || semCol.modes[0];
+    const variable = mode.variables.find(v => v.name === val.name);
+    if (variable) return resolveValue(variable.value, semMode);
+  }
+  return val;
+}
+
+function toVar(name) {
+  return '--' + name.replace(/\//g, '-').replace(/\s+/g, '-').toLowerCase();
+}
+
+function fmtWeight(w) {
+  const map = { Regular: 400, Medium: 500, SemiBold: 600, 'Semi Bold': 600 };
+  return map[w] || w;
+}
+
+// ─────────────────────────────────────────────
+// RENDER: PRIMITIVES
+// ─────────────────────────────────────────────
+function renderPrimitiveColors() {
+  const groups = {};
+  const primCol = DATA.collections.find(c => c.name === 'primitives');
+  primCol.modes[0].variables
+    .filter(v => v.type === 'color')
+    .forEach(v => {
+      const parts = v.name.split('/');
+      const group = parts[0];
+      if (!groups[group]) groups[group] = [];
+      groups[group].push({ step: parts[1] || '', value: v.value, name: v.name });
+    });
+
+  const el = document.getElementById('primitives-colors');
+  let html = '';
+  for (const [group, swatches] of Object.entries(groups)) {
+    html += `<div class="palette-group">
+      <div class="palette-label">${group}</div>
+      <div class="swatches">`;
+    swatches.forEach(s => {
+      html += `<div class="swatch">
+        <div class="swatch-color" style="background:${s.value}"></div>
+        <div class="swatch-step">${s.step || group}</div>
+        <div class="swatch-hex">${s.value}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  }
+  el.innerHTML = html;
+}
+
+function renderScale() {
+  const primCol = DATA.collections.find(c => c.name === 'primitives');
+  const scales = primCol.modes[0].variables.filter(v => v.type === 'number' && v.name.startsWith('scale/'));
+  const el = document.getElementById('primitives-scale');
+  let html = '<div class="scale-grid">';
+  scales.forEach(s => {
+    const v = s.value;
+    const size = Math.max(v, 1);
+    html += `<div class="scale-item">
+      <div class="scale-bar" style="width:${Math.min(size * 2, 128)}px;height:${Math.min(size, 32)}px;opacity:0.2"></div>
+      <div class="scale-value">${v}px</div>
+    </div>`;
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+function renderFontPrimitives() {
+  const primCol = DATA.collections.find(c => c.name === 'primitives');
+  const fonts = primCol.modes[0].variables.filter(v => v.type === 'string');
+  const el = document.getElementById('primitives-font');
+  let html = '<table class="token-table"><thead><tr><th>Token</th><th>CSS Variable</th><th>Value</th></tr></thead><tbody>';
+  fonts.forEach(v => {
+    html += `<tr>
+      <td><code>${v.name}</code></td>
+      <td><code>${toVar(v.name)}</code></td>
+      <td>${v.value}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+// ─────────────────────────────────────────────
+// RENDER: SEMANTICS
+// ─────────────────────────────────────────────
+// ─────────────────────────────────────────────
+// COPY BUTTON HELPER
+// ─────────────────────────────────────────────
+const COPY_ICON = `<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+  <path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5zM5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z"/>
+</svg>`;
+const CHECK_ICON = `<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+  <path d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/>
+</svg>`;
+
+function cc(text) {
+  const escaped = text.replace(/"/g, '&quot;');
+  return `<span class="copy-wrap"><code>${text}</code><button class="copy-btn" data-copy="${escaped}" title="Copy">${COPY_ICON}</button></span>`;
+}
+
+function renderSemanticGroup(containerId, prefix, mode) {
+  const semCol = DATA.collections.find(c => c.name === 'semantics');
+  const modeData = semCol.modes.find(m => m.name === mode) || semCol.modes[0];
+  const vars = modeData.variables.filter(v => v.name.startsWith(prefix));
+
+  const el = document.getElementById(containerId);
+  if (!el || !vars.length) { if(el) el.innerHTML = '<p style="color:var(--text-muted);font-size:13px;padding:8px 0">No tokens</p>'; return; }
+
+  let html = '<table class="token-table"><thead><tr><th>Token</th><th>CSS Variable</th><th>Value</th><th>Alias</th></tr></thead><tbody>';
+  vars.forEach(v => {
+    const resolved = resolveValue(v.value, mode);
+    const isColor = v.type === 'color';
+    const isNum = v.type === 'number';
+    const alias = v.isAlias ? (v.value.collection + '/' + v.value.name) : '—';
+    const valueDisplay = isColor
+      ? `<div class="dot-cell"><span class="color-dot" style="background:${resolved}"></span>${resolved}</div>`
+      : isNum ? `${resolved}px` : resolved;
+    html += `<tr>
+      <td>${cc(v.name)}</td>
+      <td>${cc(toVar(v.name))}</td>
+      <td>${valueDisplay}</td>
+      <td style="color:var(--text-subtle);font-size:12px">${alias}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+function renderAllSemantic(mode) {
+  renderSemanticGroup('sem-content-text', 'content/text', mode);
+  renderSemanticGroup('sem-content-icon', 'content/icon', mode);
+  renderSemanticGroup('sem-surface-bg', 'surface/bg', mode);
+  renderSemanticGroup('sem-surface-border', 'surface/border', mode);
+  renderSemanticGroup('sem-primary', 'primary/', mode);
+  renderSemanticGroup('sem-error', 'status/error', mode);
+  renderSemanticGroup('sem-success', 'status/success', mode);
+  renderSemanticGroup('sem-warning', 'status/warning', mode);
+  renderSemanticGroup('sem-info', 'status/info', mode);
+  renderSemanticGroup('sem-neutral', 'neutral/', mode);
+  renderSemanticGroup('sem-disabled', 'disabled/', mode);
+  renderSemanticGroup('sem-misc', 'selected/', mode);
+  // Also add focus / border tokens to misc
+  const semCol = DATA.collections.find(c => c.name === 'semantics');
+  const modeData = semCol.modes.find(m => m.name === mode) || semCol.modes[0];
+  const focusVars = modeData.variables.filter(v => v.name.startsWith('focus/') || v.name.startsWith('border-'));
+  const el = document.getElementById('sem-misc');
+  if (el && focusVars.length) {
+    let extra = '';
+    focusVars.forEach(v => {
+      const resolved = resolveValue(v.value, mode);
+      const isColor = v.type === 'color';
+      const isNum = v.type === 'number';
+      const alias = v.isAlias ? (v.value.collection + '/' + v.value.name) : '—';
+      const valueDisplay = isColor
+        ? `<div class="dot-cell"><span class="color-dot" style="background:${resolved}"></span>${resolved}</div>`
+        : isNum ? `${resolved}px` : resolved;
+      extra += `<tr>
+        <td><code>${v.name}</code></td>
+        <td><code>${toVar(v.name)}</code></td>
+        <td>${valueDisplay}</td>
+        <td style="color:var(--text-subtle);font-size:12px">${alias}</td>
+      </tr>`;
+    });
+    el.querySelector('table tbody').innerHTML += extra;
+  }
+}
+
+function setSemanticMode(mode) {
+  semanticMode = mode;
+  document.getElementById('btn-light').classList.toggle('active', mode === 'Light mode');
+  document.getElementById('btn-dark').classList.toggle('active', mode === 'Dark mode');
+  renderAllSemantic(mode);
+}
+
+// ─────────────────────────────────────────────
+// RENDER: TYPOGRAPHY
+// ─────────────────────────────────────────────
+function renderTypography() {
+  const typCol = DATA.collections.find(c => c.name === 'Typography');
+  const vars = typCol.modes[0].variables;
+
+  const headings = vars.filter(v => v.name.startsWith('Headings/'));
+  const body = vars.filter(v => v.name.startsWith('Body/'));
+
+  function typeRows(list, containerId) {
+    const el = document.getElementById(containerId);
+    let html = '';
+    list.forEach(v => {
+      const tv = v.value;
+      const weight = fmtWeight(tv.fontWeight);
+      const shortName = v.name.split('/')[1];
+      html += `<div class="type-row">
+        <div class="type-token">
+          <code>${v.name}</code>
+          <code style="margin-top:4px">${toVar(v.name)}</code>
+        </div>
+        <div class="type-preview" style="font-size:${Math.min(tv.fontSize, 40)}px;font-weight:${weight};line-height:1.2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">
+          ${shortName}
+        </div>
+        <div class="type-specs">
+          <div>${tv.fontSize}px / ${tv.lineHeight}px</div>
+          <div>${tv.fontWeight}</div>
+          <div>${tv.fontFamily}</div>
+        </div>
+      </div>`;
+    });
+    el.innerHTML = html;
+  }
+
+  typeRows(headings, 'type-headings-list');
+  typeRows(body, 'type-body-list');
+}
+
+// ─────────────────────────────────────────────
+// RENDER: RESPONSIVE
+// ─────────────────────────────────────────────
+function renderResponsive() {
+  const respCol = DATA.collections.find(c => c.name === 'responsive');
+  const desktop = respCol.modes.find(m => m.name === 'Desktop');
+  const tablet = respCol.modes.find(m => m.name === 'Tablet');
+  const mobile = respCol.modes.find(m => m.name === 'Mobile');
+
+  const tokens = [...new Set(desktop.variables.filter(v => v.name.includes('font-size')).map(v => v.name.split('/font-size')[0]))];
+
+  let html = '<table class="token-table"><thead><tr><th>Token</th><th>Desktop</th><th>Tablet</th><th>Mobile</th></tr></thead><tbody>';
+  tokens.forEach(t => {
+    const d = desktop.variables.find(v => v.name === t + '/font-size');
+    const tab = tablet.variables.find(v => v.name === t + '/font-size');
+    const mob = mobile.variables.find(v => v.name === t + '/font-size');
+    html += `<tr>
+      <td><code>${t}</code></td>
+      <td>${d ? d.value + 'px' : '—'}</td>
+      <td>${tab ? tab.value + 'px' : '—'}</td>
+      <td>${mob ? mob.value + 'px' : '—'}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('responsive-scale').innerHTML = html;
+}
+
+// ─────────────────────────────────────────────
+// RENDER: COMPONENTS
+// ─────────────────────────────────────────────
+function renderComponentGroup(containerId, prefix, semMode) {
+  const compCol = DATA.collections.find(c => c.name === 'component tokens');
+  const vars = compCol.modes[0].variables.filter(v => v.name.startsWith(prefix));
+  const el = document.getElementById(containerId);
+  if (!el || !vars.length) return;
+
+  let html = '<table class="token-table"><thead><tr><th>Token</th><th>CSS Variable</th><th>Value</th><th>Semantic Alias</th></tr></thead><tbody>';
+  vars.forEach(v => {
+    const resolved = resolveValue(v.value, semMode);
+    const isColor = v.type === 'color';
+    const isNum = v.type === 'number';
+    const alias = v.isAlias ? (v.value.name) : '—';
+    const valueDisplay = isColor
+      ? `<div class="dot-cell"><span class="color-dot" style="background:${resolved}"></span>${resolved}</div>`
+      : isNum ? `${resolved}px` : (resolved ?? '—');
+    html += `<tr>
+      <td>${cc(v.name)}</td>
+      <td>${cc(toVar(v.name))}</td>
+      <td>${valueDisplay}</td>
+      <td style="color:var(--text-subtle);font-size:12px">${alias}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+function renderAllComponents(mode) {
+  renderComponentGroup('comp-button-list', 'button/', mode);
+  renderComponentGroup('comp-input-list', 'input/', mode);
+  renderComponentGroup('comp-badge-list', 'badge/', mode);
+  renderComponentGroup('comp-alert-list', 'alert/', mode);
+  renderComponentGroup('comp-checkbox-list', 'checkbox/', mode);
+  renderComponentGroup('comp-toggle-list', 'toggle/', mode);
+}
+
+function setCompMode(mode) {
+  compMode = mode;
+  document.getElementById('btn-comp-light').classList.toggle('active', mode === 'Light mode');
+  document.getElementById('btn-comp-dark').classList.toggle('active', mode === 'Dark mode');
+  renderAllComponents(mode);
+}
+
+
+// ─────────────────────────────────────────────
+// THEME TOGGLE
+// ─────────────────────────────────────────────
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-theme');
+  html.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+}
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+renderPrimitiveColors();
+renderScale();
+renderFontPrimitives();
+renderAllSemantic('Light mode');
+renderTypography();
+renderResponsive();
+renderAllComponents('Light mode');
+
+// ─────────────────────────────────────────────
+// COPY TO CLIPBOARD
+// ─────────────────────────────────────────────
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.copy-btn');
+  if (!btn) return;
+
+  const text = btn.dataset.copy;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.innerHTML = CHECK_ICON;
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.innerHTML = COPY_ICON;
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+});
+
+// ─────────────────────────────────────────────
+// SEARCH
+// ─────────────────────────────────────────────
+const searchInput = document.getElementById('token-search');
+
+function applySearch() {
+  const q = searchInput.value.trim().toLowerCase();
+  const rows = document.querySelectorAll('.token-table tbody tr');
+  let totalVisible = 0;
+
+  rows.forEach(row => {
+    const match = !q || row.textContent.toLowerCase().includes(q);
+    row.style.display = match ? '' : 'none';
+    if (match) totalVisible++;
+  });
+
+  // Show/hide section if all its table rows are hidden
+  document.querySelectorAll('.token-table-wrap, .token-table').forEach(wrap => {
+    const visibleRows = wrap.querySelectorAll('tbody tr:not([style*="display: none"])');
+    wrap.style.opacity = visibleRows.length === 0 && q ? '0.3' : '';
+  });
+}
+
+searchInput.addEventListener('input', applySearch);
+
+// Re-apply search after mode switches so results stay filtered
+const _setSemanticMode = setSemanticMode;
+setSemanticMode = mode => { _setSemanticMode(mode); applySearch(); };
+
+const _setCompMode = setCompMode;
+setCompMode = mode => { _setCompMode(mode); applySearch(); };
+
+// ⌘K / Ctrl+K to focus search
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  }
+  if (e.key === 'Escape' && document.activeElement === searchInput) {
+    searchInput.value = '';
+    applySearch();
+    searchInput.blur();
+  }
+});
+</script>
+</body>
+</html>

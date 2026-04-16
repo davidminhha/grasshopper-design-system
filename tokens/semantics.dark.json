@@ -1,0 +1,628 @@
+{
+  "semantic": {
+    "content": {
+      "text": {
+        "heading": {
+          "$value": "{color.white}",
+          "$description": "Primary heading text. Use for page titles, section headers, and any maximum-emphasis copy."
+        },
+        "body": {
+          "$value": "{color.white}",
+          "$description": "Default body text. Use for paragraphs, labels, and general content."
+        },
+        "caption": {
+          "$value": "{color.gray.300}",
+          "$description": "Reduced-emphasis text. Use for helper text, timestamps, and secondary labels."
+        },
+        "placeholder": {
+          "$value": "{color.gray.500}",
+          "$description": "Placeholder text inside empty inputs. Do not use for body copy — fails AAA on raised surfaces."
+        },
+        "link": {
+          "$value": "{color.lime.300}",
+          "$description": "Interactive link text. Always pair with underline; color alone is insufficient for accessibility."
+        },
+        "link-hover": {
+          "$value": "{color.lime.200}",
+          "$description": "Hovered link text. Hover state is communicated by underline — color change is supplementary."
+        },
+        "on-brand": {
+          "$value": "{color.white}",
+          "$description": "Text placed directly on brand-colored (green) surfaces."
+        },
+        "on-brand-subtle": {
+          "$value": "{color.black}",
+          "$description": "Text placed on the subtle brand background (brand-subtle surface)."
+        },
+        "inverse": {
+          "$value": "{color.black}",
+          "$description": "Text used on inverted (dark-on-light or light-on-dark) surfaces."
+        },
+        "on-accent": {
+          "$value": "{color.lime.900}",
+          "$description": "Text on accent surfaces. Guaranteed readable against surface/bg/accent."
+        }
+      },
+      "icon": {
+        "strong": {
+          "$value": "{color.white}",
+          "$description": "Maximum-emphasis icon. Use for icons that must match heading-level contrast."
+        },
+        "default": {
+          "$value": "{color.white}",
+          "$description": "Default icon fill. Use for standard UI icons alongside body text."
+        },
+        "muted": {
+          "$value": "{color.gray.400}",
+          "$description": "Reduced-emphasis icon. Use for decorative or secondary icons."
+        },
+        "subtle": {
+          "$value": "{color.gray.500}",
+          "$description": "Lowest-emphasis icon. Use for disabled-adjacent or non-interactive indicators."
+        },
+        "on-brand": {
+          "$value": "{color.white}",
+          "$description": "Icon placed on brand-colored (green) surfaces."
+        },
+        "on-brand-subtle": {
+          "$value": "{color.black}",
+          "$description": "Icon placed on the subtle brand background."
+        },
+        "inverse": {
+          "$value": "{color.black}",
+          "$description": "Icon on inverted surfaces."
+        }
+      },
+      "$type": "color"
+    },
+    "surface": {
+      "bg": {
+        "default": {
+          "$value": "{color.black}",
+          "$description": "Root canvas background. Apply to the base layer of every view or screen."
+        },
+        "raised": {
+          "$value": "{color.gray.800}",
+          "$description": "Raised surface background. Use for cards, dropdowns, tooltips, and elevated containers."
+        },
+        "sunken": {
+          "$value": "{color.gray.900}",
+          "$description": "Recessed surface background. Use for inputs, code blocks, sidebars, and inset sections."
+        },
+        "brand": {
+          "$value": "{color.green.500}",
+          "$description": "Brand-green background. Use sparingly — hero sections, marketing moments, or brand callouts."
+        },
+        "brand-subtle": {
+          "$value": "{color.green.50}",
+          "$description": "Subtle brand tint. Use for secondary brand accents or light-touch brand backgrounds."
+        },
+        "overlay": {
+          "$value": "#00000099",
+          "$description": "Modal scrim overlay. Apply behind dialogs, drawers, and fullscreen overlays."
+        },
+        "accent": {
+          "$value": "{color.lime.50}",
+          "$description": "Accent surface background. Used for high-contrast callout blocks."
+        }
+      },
+      "border": {
+        "default": {
+          "$value": "{color.black}",
+          "$description": "Default surface border. Matches surface/bg/default — use only when a structural edge is needed."
+        },
+        "raised": {
+          "$value": "{color.gray.800}",
+          "$description": "Raised surface border. Pair with surface/bg/raised to define card and dropdown edges."
+        },
+        "sunken": {
+          "$value": "{color.gray.900}",
+          "$description": "Sunken surface border. Pair with surface/bg/sunken for input and inset edges."
+        },
+        "brand": {
+          "$value": "{color.green.500}",
+          "$description": "Brand-colored border. Use alongside brand surface backgrounds."
+        },
+        "brand-subtle": {
+          "$value": "{color.green.50}",
+          "$description": "Subtle brand border. Use alongside brand-subtle surface backgrounds."
+        },
+        "accent": {
+          "$value": "{color.lime.50}",
+          "$description": "Accent border. Pair with surface/bg/accent for high-contrast block edges."
+        }
+      },
+      "$type": "color"
+    },
+    "primary": {
+      "bg": {
+        "solid": {
+          "$value": "{color.lime.500}",
+          "$description": "Primary action background (lime 500). Use for CTA buttons and key interactive elements."
+        },
+        "solid-hover": {
+          "$value": "{color.lime.600}",
+          "$description": "Hover state of primary action background. Apply on pointer-enter."
+        }
+      },
+      "border": {
+        "solid": {
+          "$value": "{color.lime.500}",
+          "$description": "Primary action border. Use for outlined primary buttons or focused input rings."
+        },
+        "solid-hover": {
+          "$value": "{color.lime.600}",
+          "$description": "Hover state of primary action border."
+        }
+      },
+      "text": {
+        "solid": {
+          "$value": "{color.black}",
+          "$description": "Text on primary solid background. Guarantees 17:1 contrast in both modes."
+        },
+        "solid-hover": {
+          "$value": "{color.black}",
+          "$description": "Text on hovered primary background."
+        }
+      },
+      "icon": {
+        "solid": {
+          "$value": "{color.black}",
+          "$description": "Icon placed on primary solid background."
+        },
+        "solid-hover": {
+          "$value": "{color.black}",
+          "$description": "Icon on hovered primary solid background."
+        }
+      },
+      "$type": "color"
+    },
+    "status": {
+      "error": {
+        "text": {
+          "solid": {
+            "$value": "{color.red.700}",
+            "$description": "Text on error solid background."
+          },
+          "solid-hover": {
+            "$value": "{color.red.900}"
+          },
+          "subtle": {
+            "$value": "{color.white}",
+            "$description": "Error text on subtle error background. Use for error messages and field-level validation."
+          },
+          "subtle-hover": {
+            "$value": "{color.white}"
+          }
+        },
+        "bg": {
+          "solid": {
+            "$value": "{color.red.100}",
+            "$description": "Error solid background. Use for destructive action buttons and error banners."
+          },
+          "solid-hover": {
+            "$value": "{color.red.50}",
+            "$description": "Hover state of error solid background."
+          },
+          "subtle": {
+            "$value": "{color.red.700}",
+            "$description": "Subtle error background. Use for inline error states, form field error fills."
+          },
+          "subtle-hover": {
+            "$value": "{color.red.900}"
+          }
+        },
+        "border": {
+          "solid": {
+            "$value": "{color.red.100}",
+            "$description": "Error solid border. Use for destructive button outlines."
+          },
+          "solid-hover": {
+            "$value": "{color.red.50}"
+          },
+          "subtle": {
+            "$value": "{color.red.700}"
+          },
+          "subtle-hover": {
+            "$value": "{color.red.900}"
+          }
+        },
+        "icon": {
+          "solid": {
+            "$value": "{color.red.700}",
+            "$description": "Icon on error solid background."
+          },
+          "solid-hover": {
+            "$value": "{color.red.900}"
+          },
+          "subtle": {
+            "$value": "{color.white}",
+            "$description": "Error icon on subtle error background."
+          },
+          "subtle-hover": {
+            "$value": "{color.white}"
+          }
+        }
+      },
+      "success": {
+        "bg": {
+          "solid": {
+            "$value": "{color.green.50}",
+            "$description": "Success solid background. Use for success banners and confirmation states."
+          },
+          "solid-hover": {
+            "$value": "{color.green.100}"
+          },
+          "subtle": {
+            "$value": "{color.green.700}",
+            "$description": "Subtle success background. Use for inline success states."
+          },
+          "subtle-hover": {
+            "$value": "{color.green.800}"
+          }
+        },
+        "border": {
+          "solid": {
+            "$value": "{color.green.50}",
+            "$description": "Success solid border."
+          },
+          "solid-hover": {
+            "$value": "{color.green.100}"
+          },
+          "subtle": {
+            "$value": "{color.green.700}"
+          },
+          "subtle-hover": {
+            "$value": "{color.green.800}"
+          }
+        },
+        "text": {
+          "solid": {
+            "$value": "{color.green.700}",
+            "$description": "Text on success solid background."
+          },
+          "solid-hover": {
+            "$value": "{color.green.800}"
+          },
+          "subtle": {
+            "$value": "{color.lime.500}",
+            "$description": "Success text on subtle background. Use for success messages."
+          },
+          "subtle-hover": {
+            "$value": "{color.lime.600}"
+          }
+        },
+        "icon": {
+          "solid": {
+            "$value": "{color.green.700}",
+            "$description": "Icon on success solid background."
+          },
+          "solid-hover": {
+            "$value": "{color.green.800}"
+          },
+          "subtle": {
+            "$value": "{color.lime.500}",
+            "$description": "Success icon on subtle background."
+          },
+          "subtle-hover": {
+            "$value": "{color.lime.600}"
+          }
+        }
+      },
+      "info": {
+        "bg": {
+          "solid": {
+            "$value": "{color.blue.50}",
+            "$description": "Informational solid background. Use for info banners."
+          },
+          "solid-hover": {
+            "$value": "{color.blue.100}"
+          },
+          "subtle": {
+            "$value": "{color.blue.800}",
+            "$description": "Subtle info background. Use for inline informational states."
+          },
+          "subtle-hover": {
+            "$value": "{color.blue.900}"
+          }
+        },
+        "border": {
+          "solid": {
+            "$value": "{color.blue.50}",
+            "$description": "Info solid border."
+          },
+          "solid-hover": {
+            "$value": "{color.blue.100}"
+          },
+          "subtle": {
+            "$value": "{color.blue.800}"
+          },
+          "subtle-hover": {
+            "$value": "{color.blue.900}"
+          }
+        },
+        "text": {
+          "solid": {
+            "$value": "{color.blue.800}",
+            "$description": "Text on info solid background."
+          },
+          "solid-hover": {
+            "$value": "{color.blue.900}"
+          },
+          "subtle": {
+            "$value": "{color.blue.50}",
+            "$description": "Info text on subtle background."
+          },
+          "subtle-hover": {
+            "$value": "{color.blue.100}"
+          }
+        },
+        "icon": {
+          "solid": {
+            "$value": "{color.blue.800}",
+            "$description": "Icon on info solid background."
+          },
+          "solid-hover": {
+            "$value": "{color.blue.900}"
+          },
+          "subtle": {
+            "$value": "{color.blue.50}",
+            "$description": "Info icon on subtle background."
+          },
+          "subtle-hover": {
+            "$value": "{color.blue.100}"
+          }
+        }
+      },
+      "warning": {
+        "bg": {
+          "solid": {
+            "$value": "{color.yellow.50}",
+            "$description": "Warning solid background. Maxes at AA (5.66:1) — yellow physical limit. Avoid for body text."
+          },
+          "solid-hover": {
+            "$value": "{color.yellow.100}"
+          },
+          "subtle": {
+            "$value": "{color.yellow.800}",
+            "$description": "Subtle warning background. Use for warning banners and advisory notices."
+          },
+          "subtle-hover": {
+            "$value": "{color.yellow.900}"
+          }
+        },
+        "border": {
+          "solid": {
+            "$value": "{color.yellow.50}",
+            "$description": "Warning solid border."
+          },
+          "solid-hover": {
+            "$value": "{color.yellow.100}"
+          },
+          "subtle": {
+            "$value": "{color.yellow.800}",
+            "$description": "Subtle warning border."
+          },
+          "subtle-hover": {
+            "$value": "{color.yellow.900}"
+          }
+        },
+        "text": {
+          "solid": {
+            "$value": "{color.yellow.800}",
+            "$description": "Text on warning solid background."
+          },
+          "solid-hover": {
+            "$value": "{color.yellow.900}"
+          },
+          "subtle": {
+            "$value": "{color.white}",
+            "$description": "Warning text on subtle background. Use for advisory messages."
+          },
+          "subtle-hover": {
+            "$value": "{color.white}"
+          }
+        },
+        "icon": {
+          "solid": {
+            "$value": "{color.yellow.800}",
+            "$description": "Icon on warning solid background."
+          },
+          "solid-hover": {
+            "$value": "{color.yellow.900}"
+          },
+          "subtle": {
+            "$value": "{color.white}",
+            "$description": "Warning icon on subtle background."
+          },
+          "subtle-hover": {
+            "$value": "{color.white}"
+          }
+        }
+      },
+      "$type": "color"
+    },
+    "neutral": {
+      "bg": {
+        "solid": {
+          "$value": "{color.gray.50}",
+          "$description": "Neutral action background. Use for secondary buttons and non-branded interactive surfaces."
+        },
+        "solid-hover": {
+          "$value": "{color.gray.100}",
+          "$description": "Hover state of neutral solid background."
+        },
+        "subtle": {
+          "$value": "{color.gray.800}",
+          "$description": "Subtle neutral background. Use for ghost button hover states and low-emphasis containers."
+        },
+        "subtle-hover": {
+          "$value": "{color.gray.900}",
+          "$description": "Hover state of subtle neutral background."
+        }
+      },
+      "border": {
+        "solid": {
+          "$value": "{color.gray.50}",
+          "$description": "Neutral solid border. Use for secondary button outlines."
+        },
+        "solid-hover": {
+          "$value": "{color.gray.100}",
+          "$description": "Hover state of neutral solid border."
+        },
+        "subtle": {
+          "$value": "{color.gray.800}",
+          "$description": "Subtle neutral border. Use for dividers, input borders, and card edges."
+        },
+        "subtle-hover": {
+          "$value": "{color.gray.900}",
+          "$description": "Hover state of subtle neutral border."
+        }
+      },
+      "text": {
+        "subtle": {
+          "$value": "{color.gray.50}",
+          "$description": "Text on subtle neutral background."
+        },
+        "subtle-hover": {
+          "$value": "{color.gray.100}",
+          "$description": "Text on hovered subtle neutral background."
+        },
+        "solid": {
+          "$value": "{color.gray.800}",
+          "$description": "Text on neutral solid background."
+        },
+        "solid-hover": {
+          "$value": "{color.gray.900}",
+          "$description": "Text on hovered neutral solid background."
+        }
+      },
+      "icon": {
+        "subtle": {
+          "$value": "{color.gray.50}",
+          "$description": "Icon on subtle neutral background."
+        },
+        "subtle-hover": {
+          "$value": "{color.gray.100}",
+          "$description": "Icon on hovered subtle neutral background."
+        },
+        "solid": {
+          "$value": "{color.gray.900}",
+          "$description": "Icon on neutral solid background."
+        },
+        "solid-hover": {
+          "$value": "{color.gray.900}",
+          "$description": "Icon on hovered neutral solid background."
+        }
+      },
+      "$type": "color"
+    },
+    "disabled": {
+      "bg": {
+        "solid": {
+          "$value": "{color.gray.50}",
+          "$description": "Disabled solid background. Apply to fully disabled interactive elements."
+        },
+        "subtle": {
+          "$value": "{color.gray.700}",
+          "$description": "Disabled subtle background. Apply to read-only or partially disabled areas."
+        }
+      },
+      "border": {
+        "solid": {
+          "$value": "{color.gray.50}",
+          "$description": "Disabled solid border."
+        },
+        "subtle": {
+          "$value": "{color.gray.700}",
+          "$description": "Disabled subtle border."
+        }
+      },
+      "text": {
+        "subtle": {
+          "$value": "{color.gray.50}",
+          "$description": "Text on disabled subtle background. No hover state exists — disabled elements cannot be hovered."
+        },
+        "solid": {
+          "$value": "{color.gray.800}",
+          "$description": "Text on disabled solid background."
+        }
+      },
+      "icon": {
+        "subtle": {
+          "$value": "{color.gray.100}",
+          "$description": "Icon on disabled subtle background."
+        },
+        "solid": {
+          "$value": "{color.gray.800}",
+          "$description": "Icon on disabled solid background."
+        }
+      },
+      "$type": "color"
+    },
+    "selected": {
+      "bg": {
+        "$value": "{color.gray.800}",
+        "$description": "Selected item background. Use for highlighted rows, active list items, and chosen options."
+      },
+      "bg-hover": {
+        "$value": "{color.gray.700}",
+        "$description": "Hover over a selected item. Apply on pointer-enter of an already-selected element."
+      },
+      "text": {
+        "$value": "{color.white}",
+        "$description": "Text on selected background."
+      },
+      "icon": {
+        "$value": "{color.white}",
+        "$description": "Icon on selected background."
+      },
+      "border": {
+        "$value": "{color.lime.300}",
+        "$description": "Selection indicator border (lime 900 light / lime 300 dark). Required — primary/bg/subtle alone is invisible at 1.25:1."
+      },
+      "$type": "color"
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.lime.300}",
+        "$description": "Focus ring color. Always use with border-width/md (2px minimum) for WCAG 2.2 compliance."
+      },
+      "ring-offset": {
+        "$value": "{color.black}",
+        "$description": "Focus ring offset background. Creates the gap between the element edge and the focus ring."
+      },
+      "$type": "color"
+    },
+    "border-radius": {
+      "none": {
+        "$value": "{scale.s0}",
+        "$description": "Zero border radius. Use for flush, square-cornered elements."
+      },
+      "sm": {
+        "$value": "{scale.s4}",
+        "$description": "Small border radius (4px). Use for chips, badges, and tight UI elements."
+      },
+      "md": {
+        "$value": "{scale.s8}",
+        "$description": "Medium border radius (8px). Default for buttons, inputs, cards, and modals."
+      },
+      "lg": {
+        "$value": "{scale.s16}",
+        "$description": "Large border radius (16px). Use for bottom sheets, large panels, and pill-like containers."
+      },
+      "$type": "dimension"
+    },
+    "border-width": {
+      "sm": {
+        "$value": "{scale.s1}",
+        "$description": "Thin border (1px). Default for card edges, dividers, and input outlines."
+      },
+      "md": {
+        "$value": "{scale.s2}",
+        "$description": "Standard border (2px). Use for focus rings — minimum width required by WCAG 2.2."
+      },
+      "$type": "dimension"
+    }
+  }
+}
