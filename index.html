@@ -667,8 +667,8 @@
 <nav>
   <div class="nav-logo">Hopper Design System</div>
 
-  <div class="nav-section-label">Story</div>
-  <a href="#process">How It Was Built</a>
+  <div class="nav-section-label">Workflow</div>
+  <a href="#workflow">How It Works</a>
 
   <div class="nav-section-label">Primitives</div>
   <a href="#colors">Colors</a>
@@ -708,6 +708,9 @@
   <a href="#comp-alert">Alert</a>
   <a href="#comp-checkbox">Checkbox</a>
   <a href="#comp-toggle">Toggle</a>
+
+  <div class="nav-section-label">Story</div>
+  <a href="#process">How It Was Built</a>
 </nav>
 
 <main>
@@ -726,207 +729,94 @@
     <button class="theme-btn" onclick="toggleTheme()">Toggle dark mode</button>
   </div>
 
-  <!-- PROCESS -->
-  <section class="section" id="process">
-    <div class="section-title">How This Was Built</div>
+  <!-- WORKFLOW -->
+  <section class="section" id="workflow">
+    <div class="section-title">How It Works</div>
     <div class="section-desc">
-      A full design system pipeline — from blank Figma canvas to W3C-compliant tokens generating platform code —
-      built incrementally with AI. This is the real process behind it.
+      From a Figma color change to production code — the full team workflow using GitHub and CI automation.
     </div>
 
-    <div class="process-steps">
-
-      <!-- Step 1 -->
-      <div class="process-step">
-        <div class="process-step-header">
-          <span class="process-num">01</span>
-          <div>
-            <div class="process-title">Color palette in Figma</div>
-            <div class="process-subtitle">Designing primitives · Testing WCAG contrast</div>
-          </div>
-        </div>
-        <div class="process-body">
-          <p>Started with a blank Figma file. Designed the raw color scales from scratch — lime, purple, yellow, red, blue, gray, green — each with 9 steps (50–900). Every pairing was contrast-tested against the WCAG AAA threshold of 7:1 before being promoted into semantic tokens.</p>
-          <p>The governance rules that came out of this step became the foundation of the entire system: never use primitives directly, never cross-pair solid and subtle suffixes, and accept that yellow physically cannot reach AAA (5.66:1 ceiling).</p>
-          <div class="process-example">
-            <div class="process-example-label">Key output — WCAG contract</div>
-            <pre class="code-block process-code">/* Passes AAA */
-primary/bg/solid + primary/text/solid   → 17:1 both modes
-neutral/bg/solid + neutral/text/solid   → 9.9:1 both modes
-
-/* AA only — yellow's physical limit */
-status/warning/* pairings               → 5.66:1 max
-
-/* Never use */
-content/text/placeholder on bg/raised  → drops below 3:1
-Any primitive directly on any element  → unvalidated</pre>
-          </div>
-        </div>
+    <!-- Flow diagram -->
+    <div class="wf-flow">
+      <div class="wf-step">
+        <div class="wf-icon">🎨</div>
+        <div class="wf-step-title">Designer</div>
+        <div class="wf-step-desc">Updates a color or token in Figma variables</div>
       </div>
-
-      <!-- Step 2 -->
-      <div class="process-step">
-        <div class="process-step-header">
-          <span class="process-num">02</span>
-          <div>
-            <div class="process-title">Exporting with Variables2JSON</div>
-            <div class="process-subtitle">Getting tokens out of Figma · Understanding the format</div>
-          </div>
-        </div>
-        <div class="process-body">
-          <p>Used the Variables2JSON Figma plugin to export all variable collections — primitives, semantics (light + dark), component tokens, responsive typography — into a single <code>variables.json</code> file.</p>
-          <p>This was the first time the design system existed outside of Figma. The format is Figma's own proprietary shape: a flat array of variables inside collections, with aliases represented as objects rather than reference strings.</p>
-          <div class="process-example">
-            <div class="process-example-label">Variables2JSON format (Figma's own)</div>
-            <pre class="code-block process-code">{
-  "collections": [{
-    "name": "semantics",
-    "modes": [{
-      "name": "Light mode",
-      "variables": [{
-        "name": "primary/bg/solid",
-        "type": "color",
-        "isAlias": true,
-        "value": {
-          "collection": "primitives",
-          "name": "lime/500"        ← alias as object, not a reference string
-        }
-      }]
-    }]
-  }]
-}</pre>
-          </div>
-          <div class="process-ai-note">
-            <span class="process-ai-label">AI moment</span>
-            Asked: <em>"is it w3c compliant?"</em> — The answer was no. Variables2JSON outputs Figma's own format, not the W3C Design Tokens spec. The <code>value</code> key should be <code>$value</code>, and aliases should be <code>{dotted.path}</code> strings, not objects. This led directly to the next step.
-          </div>
-        </div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">
+        <div class="wf-icon">📤</div>
+        <div class="wf-step-title">Export</div>
+        <div class="wf-step-desc">Re-exports <code>variables.json</code> using Variables2JSON plugin</div>
       </div>
-
-      <!-- Step 3 -->
-      <div class="process-step">
-        <div class="process-step-header">
-          <span class="process-num">03</span>
-          <div>
-            <div class="process-title">Converting to W3C format</div>
-            <div class="process-subtitle">transform.js · $value · $type · Reference syntax</div>
-          </div>
-        </div>
-        <div class="process-body">
-          <p>Built <code>transform.js</code> — a Node.js script that reads <code>variables.json</code> and converts it to W3C Design Token Community Group format. The key changes: <code>value</code> → <code>$value</code>, <code>type</code> → <code>$type</code>, alias objects → <code>{dotted.path}</code> reference strings, and dimension values from raw numbers to strings with units (<code>8</code> → <code>"8px"</code>).</p>
-          <p>Then added a post-processing step to hoist <code>$type</code> to group level — removing redundant repetition on every leaf token.</p>
-          <div class="process-example">
-            <div class="process-example-label">Before → After</div>
-            <pre class="code-block process-code">/* Before — Figma's format */
-{ "name": "lime/500", "type": "color", "value": "#ACFF0F" }
-
-/* After — W3C compliant */
-{
-  "color": {
-    "$type": "color",           ← hoisted to group level
-    "lime": {
-      "500": { "$value": "#ACFF0F" }   ← no $type needed, inherited
-    }
-  }
-}</pre>
-          </div>
-          <div class="process-ai-note">
-            <span class="process-ai-label">AI moment</span>
-            The decision point: <em>"is it better to have transform.js or simply convert variables.json to W3C format?"</em> — Answer: keep <code>transform.js</code> because Figma will always export its own format. The conversion step is permanent infrastructure, not a one-time fix.
-          </div>
-        </div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">
+        <div class="wf-icon">🌿</div>
+        <div class="wf-step-title">Branch + PR</div>
+        <div class="wf-step-desc">Commits the new file to a branch, opens a pull request</div>
       </div>
-
-      <!-- Step 4 -->
-      <div class="process-step">
-        <div class="process-step-header">
-          <span class="process-num">04</span>
-          <div>
-            <div class="process-title">Style Dictionary pipeline</div>
-            <div class="process-subtitle">SD v4 · usesDtcg · Multi-platform output</div>
-          </div>
-        </div>
-        <div class="process-body">
-          <p>Configured Style Dictionary v4 to read the W3C token files and generate CSS, JavaScript, Swift, and Android XML from the same source. One command produces all platform outputs.</p>
-          <p>The hardest bug: upgrading to SD v4 with W3C tokens, every CSS value output as <code>undefined</code>. An hour of debugging traced it to a single missing flag.</p>
-          <div class="process-example">
-            <div class="process-example-label">The bug that caused every value to be undefined</div>
-            <pre class="code-block process-code">/* SD v4 defaults to looking for "value" key.
-   W3C tokens use "$value". Without this flag — broken. */
-
-const sd = new StyleDictionary({
-  options: { usesDtcg: true },  ← one line fixed everything
-  source: ['tokens/primitives.json', ...],
-  platforms: { ... }
-});</pre>
-          </div>
-          <div class="process-example">
-            <div class="process-example-label">One source → four platforms</div>
-            <pre class="code-block process-code">/* Web CSS */
---component-button-primary-bg-default: #ACFF0F;
---component-button-md-height: 36px;
-
-// Web JS
-export const componentButtonPrimaryBgDefault = '#ACFF0F';
-
-// iOS Swift
-public static let componentButtonPrimaryBgDefault =
-  UIColor(red: 0.675, green: 1.000, blue: 0.059, alpha: 1.000)
-public static let componentButtonMdHeight: CGFloat = 36
-
-&lt;!-- Android XML --&gt;
-&lt;color name="component_button_primary_bg_default"&gt;#ACFF0F&lt;/color&gt;
-&lt;dimen name="component_button_md_height"&gt;36dp&lt;/dimen&gt;</pre>
-          </div>
-        </div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">
+        <div class="wf-icon">⚙️</div>
+        <div class="wf-step-title">GitHub Action</div>
+        <div class="wf-step-desc">Runs <code>npm run build</code> automatically, commits updated <code>build/</code> to the PR</div>
       </div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">
+        <div class="wf-icon">👀</div>
+        <div class="wf-step-title">Review</div>
+        <div class="wf-step-desc">Team sees exact diff — every CSS variable, Swift constant, Android color that changed</div>
+      </div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">
+        <div class="wf-icon">✅</div>
+        <div class="wf-step-title">Merge</div>
+        <div class="wf-step-desc">All platforms updated. Developers pull and get the new tokens immediately</div>
+      </div>
+    </div>
 
-      <!-- Step 5 -->
-      <div class="process-step">
-        <div class="process-step-header">
-          <span class="process-num">05</span>
-          <div>
-            <div class="process-title">This documentation site</div>
-            <div class="process-subtitle">Governance from Figma MCP · Token chain fix · Eating its own cooking</div>
-          </div>
-        </div>
-        <div class="process-body">
-          <p>Built the documentation site — the page you're reading now — as a single self-contained HTML file. All token data is embedded from the JSON exports and rendered dynamically: color swatches, semantic token tables with light/dark mode toggle, typography specimens, and platform usage examples.</p>
-          <p>The governance section was pulled directly from a Figma frame using the Figma MCP — no manual copy-paste. And a small but important catch: the token chain was documented in the wrong direction.</p>
-          <div class="process-example">
-            <div class="process-example-label">Token chain — corrected in both Figma and the site</div>
-            <pre class="code-block process-code">/* Wrong — showed resolution order, not architecture */
-component tokens → semantics → primitives
+    <!-- The trigger -->
+    <div class="group-header">The GitHub Action</div>
+    <p class="gov-body">Lives in <code>.github/workflows/build-tokens.yml</code>. Triggers only when <code>variables.json</code> changes — not on every push.</p>
+    <pre class="code-block">on:
+  pull_request:
+    paths:
+      - variables.json    # only runs when the Figma export changes
 
-/* Correct — shows how the system is built */
-primitives → semantics → component tokens</pre>
-          </div>
-          <p>Finally, the site was updated to use its own design system tokens — replacing every hardcoded color with a semantic variable from <code>build/web/tokens.css</code>.</p>
-          <div class="process-example">
-            <div class="process-example-label">Before → After</div>
-            <pre class="code-block process-code">/* Before — hardcoded */
-:root {
-  --bg: #ffffff;
-  --text: #0f0f0f;
-  --text-muted: #6b6b6b;
-}
-[data-theme="dark"] {
-  --bg: #0f0f0f;
-  --text: #f5f5f4;
+jobs:
+  build-tokens:
+    runs-on: ubuntu-latest
+    steps:
+      - checkout the PR branch
+      - npm ci
+      - npm run build      # transform.js + sd.config.js
+      - git commit tokens/ build/ back to the PR branch</pre>
+
+    <!-- What the diff looks like -->
+    <div class="group-header">What the reviewer sees</div>
+    <p class="gov-body">When the action runs, it pushes the rebuilt files back to the PR. The diff shows exactly what changed across every platform — no surprises in production.</p>
+    <pre class="code-block"># build/web/tokens.css
+- --semantic-surface-bg-brand: #4A5C2A;
++ --semantic-surface-bg-brand: #3B4A22;
+
+# build/ios/TokensLight.swift
+- public static let semanticSurfaceBgBrand = UIColor(red: 0.290, green: 0.361, blue: 0.165, alpha: 1.000)
++ public static let semanticSurfaceBgBrand = UIColor(red: 0.231, green: 0.290, blue: 0.133, alpha: 1.000)
+
+# build/android/values/colors.xml
+- &lt;color name="semantic_surface_bg_brand"&gt;#4A5C2A&lt;/color&gt;
++ &lt;color name="semantic_surface_bg_brand"&gt;#3B4A22&lt;/color&gt;</pre>
+
+    <!-- Developer side -->
+    <div class="group-header">What the developer does</div>
+    <p class="gov-body">Nothing changes in how developers write code. They already reference tokens by name. When the value behind a token changes, their UI updates automatically.</p>
+    <pre class="code-block">/* Developer wrote this once — never needs to change it */
+.hero {
+  background: var(--semantic-surface-bg-brand);
 }
 
-/* After — consuming the design system */
-:root {
-  --bg:         var(--semantic-surface-bg-default);
-  --text:       var(--semantic-content-text-heading);
-  --text-muted: var(--semantic-content-text-caption);
-}
-/* dark mode handled automatically by tokens.css */</pre>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /process-steps -->
+/* After the PR merges and they pull:
+   git pull → the new tokens.css is there → UI reflects the new color */</pre>
   </section>
 
   <!-- PRIMITIVES: COLORS -->
@@ -1421,6 +1311,16 @@ function PrimaryButton({ label }) {
     <div class="group-header" id="comp-toggle">Toggle</div>
     <div id="comp-toggle-list" class="token-table-wrap"></div>
   </section>
+
+  <!-- STORY -->
+  <section class="section" id="process">
+    <div class="section-title">How This Was Built</div>
+    <div class="section-desc">
+      A full design system pipeline — from blank Figma canvas to W3C-compliant tokens generating platform code —
+      built incrementally with AI. This is the real process behind it.
+    </div>
+    <div class="process-steps" id="process-steps-container"></div>
+  </section>
 </main>
 
 <script>
@@ -1745,6 +1645,81 @@ function toggleTheme() {
 }
 
 // ─────────────────────────────────────────────
+// STORY — render process steps from data
+// ─────────────────────────────────────────────
+function renderStory() {
+  const steps = [
+    {
+      num: '01', title: 'Color palette in Figma',
+      subtitle: 'Designing primitives · Testing WCAG contrast',
+      body: `<p>Started with a blank Figma file. Designed the raw color scales — lime, purple, yellow, red, blue, gray, green — each with 9 steps (50–900). Every pairing was contrast-tested against WCAG AAA (7:1) before being promoted into semantic tokens.</p>
+             <p>The governance rules that came out of this step became the foundation: never use primitives directly, never cross-pair solid and subtle suffixes, accept that yellow physically cannot reach AAA.</p>`,
+      code: { label: 'Key output — WCAG contract',
+        text: `/* Passes AAA */\nprimary/bg/solid + primary/text/solid   → 17:1 both modes\nneutral/bg/solid + neutral/text/solid   → 9.9:1 both modes\n\n/* AA only — yellow's physical limit */\nstatus/warning/* pairings               → 5.66:1 max\n\n/* Never use */\ncontent/text/placeholder on bg/raised  → drops below 3:1` }
+    },
+    {
+      num: '02', title: 'Exporting with Variables2JSON',
+      subtitle: 'Getting tokens out of Figma · Understanding the format',
+      body: `<p>Used the Variables2JSON Figma plugin to export all variable collections into a single <code>variables.json</code> file — the first time the design system existed outside of Figma.</p>`,
+      code: { label: "Variables2JSON format (Figma's own)",
+        text: `{\n  "name": "primary/bg/solid",\n  "type": "color",\n  "isAlias": true,\n  "value": {\n    "collection": "primitives",\n    "name": "lime/500"   ← alias as object, not a reference string\n  }\n}` },
+      note: `Asked: <em>"is it w3c compliant?"</em> — The answer was no. The <code>value</code> key should be <code>$value</code>, aliases should be <code>{dotted.path}</code> strings. This led directly to the next step.`
+    },
+    {
+      num: '03', title: 'Converting to W3C format',
+      subtitle: 'transform.js · $value · $type · Reference syntax',
+      body: `<p>Built <code>transform.js</code> to convert <code>variables.json</code> to W3C DTCG format: <code>value</code> → <code>$value</code>, <code>type</code> → <code>$type</code>, alias objects → <code>{dotted.path}</code> strings, raw numbers → dimension strings with units (<code>8</code> → <code>"8px"</code>). <code>$type</code> is hoisted to group level to remove repetition.</p>`,
+      code: { label: 'Before → After',
+        text: `/* Before — Figma's format */\n{ "name": "lime/500", "type": "color", "value": "#ACFF0F" }\n\n/* After — W3C compliant */\n{\n  "color": {\n    "$type": "color",\n    "lime": { "500": { "$value": "#ACFF0F" } }\n  }\n}` },
+      note: `Decision: <em>"transform.js or just convert once?"</em> — Keep transform.js. Figma will always export its own format. The conversion is permanent infrastructure.`
+    },
+    {
+      num: '04', title: 'Style Dictionary pipeline',
+      subtitle: 'SD v4 · usesDtcg · Multi-platform output',
+      body: `<p>Configured Style Dictionary v4 to generate CSS, JS, Swift, and Android XML from the same W3C token source. The hardest bug: every CSS value output as <code>undefined</code> — traced to a single missing flag.</p>`,
+      code: { label: 'The flag that fixed everything',
+        text: `const sd = new StyleDictionary({\n  options: { usesDtcg: true },  ← SD v4 needs this to read $value\n  source: ['tokens/primitives.json', ...],\n});` }
+    },
+    {
+      num: '05', title: 'GitHub Actions automation',
+      subtitle: 'PR workflow · Auto-rebuild · Diff review',
+      body: `<p>A GitHub Action triggers when <code>variables.json</code> changes in a PR. It runs <code>npm run build</code> and commits the rebuilt <code>build/</code> files back to the PR — reviewers see the exact diff across every platform before anything ships.</p>`,
+      code: { label: 'What the reviewer sees in the PR diff',
+        text: `# build/web/tokens.css\n- --semantic-surface-bg-brand: #4A5C2A;\n+ --semantic-surface-bg-brand: #3B4A22;\n\n# build/ios/TokensLight.swift\n- public static let semanticSurfaceBgBrand = UIColor(red: 0.290, ...)\n+ public static let semanticSurfaceBgBrand = UIColor(red: 0.231, ...)` }
+    },
+    {
+      num: '06', title: 'The documentation site',
+      subtitle: 'Eats its own cooking · site.css · Governance from Figma MCP',
+      body: `<p>The doc site uses its own design system tokens through a <code>site.css</code> mapping layer — no hardcoded colors. The governance section was pulled directly from a Figma frame via the Figma MCP, no manual copy-paste.</p>`,
+      code: { label: 'Three-layer CSS architecture',
+        text: `/* 1. Design system */  build/web/tokens.css\n/* 2. Site mapping  */  site.css → --bg: var(--semantic-surface-bg-default)\n/* 3. Site styles   */  index.html → nav { background: var(--bg); }` }
+    }
+  ];
+
+  const el = document.getElementById('process-steps-container');
+  if (!el) return;
+
+  el.innerHTML = steps.map(s => `
+    <div class="process-step">
+      <div class="process-step-header">
+        <span class="process-num">${s.num}</span>
+        <div>
+          <div class="process-title">${s.title}</div>
+          <div class="process-subtitle">${s.subtitle}</div>
+        </div>
+      </div>
+      <div class="process-body">
+        ${s.body}
+        ${s.code ? `<div class="process-example">
+          <div class="process-example-label">${s.code.label}</div>
+          <pre class="code-block process-code">${s.code.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre>
+        </div>` : ''}
+        ${s.note ? `<div class="process-ai-note"><span class="process-ai-label">AI moment</span> ${s.note}</div>` : ''}
+      </div>
+    </div>`).join('');
+}
+
+// ─────────────────────────────────────────────
 // INIT
 // ─────────────────────────────────────────────
 renderPrimitiveColors();
@@ -1754,6 +1729,7 @@ renderAllSemantic('Light mode');
 renderTypography();
 renderResponsive();
 renderAllComponents('Light mode');
+renderStory();
 
 // ─────────────────────────────────────────────
 // COPY TO CLIPBOARD
