@@ -41,7 +41,8 @@
         "on-accent": {
           "$value": "{color.lime.500}",
           "$description": "Text on accent surfaces. Guaranteed readable against surface/bg/accent."
-        }
+        },
+        "$type": "color"
       },
       "icon": {
         "strong": {
@@ -71,7 +72,8 @@
         "inverse": {
           "$value": "{color.white}",
           "$description": "Icon on inverted surfaces."
-        }
+        },
+        "$type": "color"
       },
       "$type": "color"
     },
@@ -104,7 +106,8 @@
         "accent": {
           "$value": "{color.lime.900}",
           "$description": "Accent surface background. Used for high-contrast callout blocks."
-        }
+        },
+        "$type": "color"
       },
       "border": {
         "default": {
@@ -130,7 +133,8 @@
         "accent": {
           "$value": "{color.lime.900}",
           "$description": "Accent border. Pair with surface/bg/accent for high-contrast block edges."
-        }
+        },
+        "$type": "color"
       },
       "$type": "color"
     },
@@ -143,7 +147,8 @@
         "solid-hover": {
           "$value": "{color.lime.600}",
           "$description": "Hover state of primary action background. Apply on pointer-enter."
-        }
+        },
+        "$type": "color"
       },
       "border": {
         "solid": {
@@ -153,7 +158,8 @@
         "solid-hover": {
           "$value": "{color.lime.600}",
           "$description": "Hover state of primary action border."
-        }
+        },
+        "$type": "color"
       },
       "text": {
         "solid": {
@@ -163,7 +169,8 @@
         "solid-hover": {
           "$value": "{color.black}",
           "$description": "Text on hovered primary background."
-        }
+        },
+        "$type": "color"
       },
       "icon": {
         "solid": {
@@ -173,7 +180,8 @@
         "solid-hover": {
           "$value": "{color.black}",
           "$description": "Icon on hovered primary solid background."
-        }
+        },
+        "$type": "color"
       },
       "$type": "color"
     },
@@ -193,7 +201,8 @@
           },
           "subtle-hover": {
             "$value": "{color.red.900}"
-          }
+          },
+          "$type": "color"
         },
         "bg": {
           "solid": {
@@ -210,7 +219,8 @@
           },
           "subtle-hover": {
             "$value": "{color.red.100}"
-          }
+          },
+          "$type": "color"
         },
         "border": {
           "solid": {
@@ -225,7 +235,8 @@
           },
           "subtle-hover": {
             "$value": "{color.red.100}"
-          }
+          },
+          "$type": "color"
         },
         "icon": {
           "solid": {
@@ -241,8 +252,10 @@
           },
           "subtle-hover": {
             "$value": "{color.red.900}"
-          }
-        }
+          },
+          "$type": "color"
+        },
+        "$type": "color"
       },
       "success": {
         "bg": {
@@ -259,7 +272,8 @@
           },
           "subtle-hover": {
             "$value": "{color.green.100}"
-          }
+          },
+          "$type": "color"
         },
         "border": {
           "solid": {
@@ -274,7 +288,8 @@
           },
           "subtle-hover": {
             "$value": "{color.green.100}"
-          }
+          },
+          "$type": "color"
         },
         "text": {
           "solid": {
@@ -290,7 +305,8 @@
           },
           "subtle-hover": {
             "$value": "{color.green.800}"
-          }
+          },
+          "$type": "color"
         },
         "icon": {
           "solid": {
@@ -306,8 +322,10 @@
           },
           "subtle-hover": {
             "$value": "{color.green.800}"
-          }
-        }
+          },
+          "$type": "color"
+        },
+        "$type": "color"
       },
       "info": {
         "bg": {
@@ -324,7 +342,8 @@
           },
           "subtle-hover": {
             "$value": "{color.blue.100}"
-          }
+          },
+          "$type": "color"
         },
         "border": {
           "solid": {
@@ -339,7 +358,8 @@
           },
           "subtle-hover": {
             "$value": "{color.blue.100}"
-          }
+          },
+          "$type": "color"
         },
         "text": {
           "solid": {
@@ -355,7 +375,8 @@
           },
           "subtle-hover": {
             "$value": "{color.blue.900}"
-          }
+          },
+          "$type": "color"
         },
         "icon": {
           "solid": {
@@ -371,8 +392,10 @@
           },
           "subtle-hover": {
             "$value": "{color.blue.900}"
-          }
-        }
+          },
+          "$type": "color"
+        },
+        "$type": "color"
       },
       "warning": {
         "bg": {
@@ -389,7 +412,8 @@
           },
           "subtle-hover": {
             "$value": "{color.yellow.100}"
-          }
+          },
+          "$type": "color"
         },
         "border": {
           "solid": {
@@ -405,7 +429,8 @@
           },
           "subtle-hover": {
             "$value": "{color.yellow.100}"
-          }
+          },
+          "$type": "color"
         },
         "text": {
           "solid": {
@@ -421,7 +446,8 @@
           },
           "subtle-hover": {
             "$value": "{color.yellow.900}"
-          }
+          },
+          "$type": "color"
         },
         "icon": {
           "solid": {
@@ -437,8 +463,10 @@
           },
           "subtle-hover": {
             "$value": "{color.yellow.900}"
-          }
-        }
+          },
+          "$type": "color"
+        },
+        "$type": "color"
       },
       "$type": "color"
     },
@@ -459,7 +487,8 @@
         "subtle-hover": {
           "$value": "{color.gray.100}",
           "$description": "Hover state of subtle neutral background."
-        }
+        },
+        "$type": "color"
       },
       "border": {
         "solid": {
@@ -477,7 +506,8 @@
         "subtle-hover": {
           "$value": "{color.gray.100}",
           "$description": "Hover state of subtle neutral border."
-        }
+        },
+        "$type": "color"
       },
       "text": {
         "subtle": {
@@ -495,7 +525,8 @@
         "solid-hover": {
           "$value": "{color.gray.100}",
           "$description": "Text on hovered neutral solid background."
-        }
+        },
+        "$type": "color"
       },
       "icon": {
         "subtle": {
@@ -513,7 +544,8 @@
         "solid-hover": {
           "$value": "{color.gray.100}",
           "$description": "Icon on hovered neutral solid background."
-        }
+        },
+        "$type": "color"
       },
       "$type": "color"
     },
@@ -526,7 +558,8 @@
         "subtle": {
           "$value": "{color.gray.50}",
           "$description": "Disabled subtle background. Apply to read-only or partially disabled areas."
-        }
+        },
+        "$type": "color"
       },
       "border": {
         "solid": {
@@ -536,7 +569,8 @@
         "subtle": {
           "$value": "{color.gray.50}",
           "$description": "Disabled subtle border."
-        }
+        },
+        "$type": "color"
       },
       "text": {
         "subtle": {
@@ -546,7 +580,8 @@
         "solid": {
           "$value": "{color.gray.50}",
           "$description": "Text on disabled solid background."
-        }
+        },
+        "$type": "color"
       },
       "icon": {
         "subtle": {
@@ -556,7 +591,8 @@
         "solid": {
           "$value": "{color.gray.50}",
           "$description": "Icon on disabled solid background."
-        }
+        },
+        "$type": "color"
       },
       "$type": "color"
     },

@@ -104,6 +104,7 @@ function aliasToRef(alias, type) {
 
 const primitives = {};
 const primCol    = raw.collections.find(c => c.name === 'primitives');
+if (!primCol) throw new Error('Collection "primitives" not found in variables.json');
 
 primCol.modes[0].variables.forEach(v => {
   const sdPath = primToPath(v.name, v.type);
@@ -245,6 +246,7 @@ const SEMANTIC_DESCRIPTIONS = {
 };
 
 const semCol = raw.collections.find(c => c.name === 'semantics');
+if (!semCol) throw new Error('Collection "semantics" not found in variables.json');
 
 function buildSemantics(modeName) {
   const tokens = {};
@@ -286,14 +288,16 @@ const knownPrimitive = getKnownPaths(primitives);
 
 const components = {};
 const compCol    = raw.collections.find(c => c.name === 'component tokens');
+if (!compCol) throw new Error('Collection "component tokens" not found in variables.json');
 let   skipped    = 0;
+const skippedNames = [];
 
 compCol.modes[0].variables.forEach(v => {
   if (v.isAlias) {
     const ref      = aliasToRef(v.value, v.type);
     const refPath  = ref.replace(/[{}]/g, '');
     const knownSet = v.value.collection === 'semantics' ? knownSemantic : knownPrimitive;
-    if (!knownSet.has(refPath)) { skipped++; return; }
+    if (!knownSet.has(refPath)) { skipped++; skippedNames.push(v.name); return; }
     set(components, ['component', ...v.name.split('/').map(sanitize)], { $value: ref, $type: w3cType(v.type, v.name) });
   } else {
     set(components, ['component', ...v.name.split('/').map(sanitize)], { $value: w3cValue(v.value, v.type, v.name), $type: w3cType(v.type, v.name) });
@@ -301,7 +305,8 @@ compCol.modes[0].variables.forEach(v => {
 });
 
 if (skipped > 0) {
-  console.log(`  ⚠  Skipped ${skipped} component token(s) — missing semantic reference in one or both modes.`);
+  console.log(`  ⚠  Skipped ${skipped} component token(s) — missing semantic reference in one or both modes:`);
+  skippedNames.forEach(name => console.log(`      - ${name}`));
 }
 
 // ─── Post-process: hoist $type to group level ────────────────────────────────
@@ -329,8 +334,13 @@ function hoistTypes(node) {
   const unique = [...new Set(childTypes)];
   if (unique.length === 1) {
     node.$type = unique[0];
-    // remove $type from direct children — they inherit from this node now
-    childKeys.forEach(k => { delete node[k].$type; });
+    // remove $type only from direct children that are leaf tokens
+    childKeys.forEach(k => {
+      const child = node[k];
+      if (child && typeof child === 'object' && '$value' in child) {
+        delete child.$type;
+      }
+    });
     return unique[0];
   }
 

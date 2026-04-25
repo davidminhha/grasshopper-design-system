@@ -11,7 +11,8 @@
           },
           "disabled": {
             "$value": "{semantic.disabled.bg.solid}"
-          }
+          },
+          "$type": "color"
         },
         "text": {
           "default": {
@@ -19,7 +20,8 @@
           },
           "disabled": {
             "$value": "{semantic.disabled.text.solid}"
-          }
+          },
+          "$type": "color"
         },
         "border": {
           "default": {
@@ -27,7 +29,8 @@
           },
           "hover": {
             "$value": "{semantic.primary.border.solid-hover}"
-          }
+          },
+          "$type": "color"
         },
         "$type": "color"
       },
@@ -41,7 +44,8 @@
           },
           "disabled": {
             "$value": "{semantic.disabled.bg.solid}"
-          }
+          },
+          "$type": "color"
         },
         "text": {
           "default": {
@@ -49,7 +53,8 @@
           },
           "disabled": {
             "$value": "{semantic.disabled.text.solid}"
-          }
+          },
+          "$type": "color"
         },
         "border": {
           "default": {
@@ -57,7 +62,8 @@
           },
           "hover": {
             "$value": "{semantic.neutral.border.solid-hover}"
-          }
+          },
+          "$type": "color"
         },
         "$type": "color"
       },
@@ -68,7 +74,8 @@
           },
           "disabled": {
             "$value": "{semantic.disabled.bg.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "text": {
           "default": {
@@ -76,7 +83,8 @@
           },
           "disabled": {
             "$value": "{semantic.disabled.text.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "$type": "color"
       },
@@ -90,7 +98,8 @@
           },
           "disabled": {
             "$value": "{semantic.disabled.bg.solid}"
-          }
+          },
+          "$type": "color"
         },
         "text": {
           "default": {
@@ -98,7 +107,8 @@
           },
           "disabled": {
             "$value": "{semantic.disabled.text.solid}"
-          }
+          },
+          "$type": "color"
         },
         "border": {
           "default": {
@@ -106,7 +116,8 @@
           },
           "hover": {
             "$value": "{semantic.status.error.border.solid-hover}"
-          }
+          },
+          "$type": "color"
         },
         "$type": "color"
       },
@@ -247,17 +258,20 @@
         "bg": {
           "solid": {
             "$value": "{semantic.primary.bg.solid}"
-          }
+          },
+          "$type": "color"
         },
         "text": {
           "solid": {
             "$value": "{semantic.primary.text.solid}"
-          }
+          },
+          "$type": "color"
         },
         "border": {
           "solid": {
             "$value": "{semantic.primary.border.solid}"
-          }
+          },
+          "$type": "color"
         },
         "$type": "color"
       },
@@ -268,7 +282,8 @@
           },
           "subtle": {
             "$value": "{semantic.neutral.bg.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "text": {
           "solid": {
@@ -276,7 +291,8 @@
           },
           "subtle": {
             "$value": "{semantic.neutral.text.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "border": {
           "solid": {
@@ -284,7 +300,8 @@
           },
           "subtle": {
             "$value": "{semantic.neutral.border.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "$type": "color"
       },
@@ -295,7 +312,8 @@
           },
           "subtle": {
             "$value": "{semantic.status.error.bg.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "text": {
           "solid": {
@@ -303,7 +321,8 @@
           },
           "subtle": {
             "$value": "{semantic.status.error.text.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "border": {
           "solid": {
@@ -311,7 +330,8 @@
           },
           "subtle": {
             "$value": "{semantic.status.error.border.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "$type": "color"
       },
@@ -322,7 +342,8 @@
           },
           "subtle": {
             "$value": "{semantic.status.success.bg.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "text": {
           "solid": {
@@ -330,7 +351,8 @@
           },
           "subtle": {
             "$value": "{semantic.status.success.text.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "border": {
           "solid": {
@@ -338,7 +360,8 @@
           },
           "subtle": {
             "$value": "{semantic.status.success.border.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "$type": "color"
       },
@@ -349,7 +372,8 @@
           },
           "subtle": {
             "$value": "{semantic.status.warning.bg.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "text": {
           "solid": {
@@ -357,7 +381,8 @@
           },
           "subtle": {
             "$value": "{semantic.status.warning.text.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "border": {
           "solid": {
@@ -365,7 +390,8 @@
           },
           "subtle": {
             "$value": "{semantic.status.warning.border.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "$type": "color"
       },
@@ -376,7 +402,8 @@
           },
           "subtle": {
             "$value": "{semantic.status.info.bg.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "text": {
           "solid": {
@@ -384,7 +411,8 @@
           },
           "subtle": {
             "$value": "{semantic.status.info.text.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "border": {
           "solid": {
@@ -392,7 +420,8 @@
           },
           "subtle": {
             "$value": "{semantic.status.info.border.subtle}"
-          }
+          },
+          "$type": "color"
         },
         "$type": "color"
       },
@@ -561,7 +590,8 @@
           },
           "disabled": {
             "$value": "{semantic.disabled.bg.solid}"
-          }
+          },
+          "$type": "color"
         },
         "$type": "color"
       },

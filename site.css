@@ -18,7 +18,7 @@
   --bg:                 var(--semantic-surface-bg-default);
   --bg-raised:          var(--semantic-surface-bg-raised);
   --bg-sunken:          var(--semantic-surface-bg-sunken);
-  --text:               var(--semantic-content-text-heading);
+  --text:               var(--semantic-content-text-body);
   --text-muted:         var(--semantic-content-text-caption);
   --text-subtle:        var(--semantic-content-text-placeholder);
   --border:             var(--semantic-neutral-border-subtle);
